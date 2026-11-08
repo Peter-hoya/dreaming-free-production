@@ -69,7 +69,6 @@ function downloadBlob(blob: Blob, filename: string) {
 }
 
 function ToolFrame({
-  locale,
   title,
   description,
   children,
@@ -81,9 +80,6 @@ function ToolFrame({
   return (
     <section className="tool-widget" aria-labelledby="global-tool-widget-title">
       <header className="tool-widget__header">
-        <p className="tool-widget__eyebrow">
-          {t(locale, "브라우저에서 안전하게 사용", "Private, on-device utility")}
-        </p>
         <h2 id="global-tool-widget-title">{title}</h2>
         <p>{description}</p>
       </header>

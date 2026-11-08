@@ -1,7 +1,8 @@
 "use client";
 
 import KoreanLunarCalendar from "korean-lunar-calendar";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { calculateYearEndTax, type BirthOrder } from "@/lib/yearEndTax2026";
 
 type WidgetProps = { slug: string; locale: string };
 
@@ -35,6 +36,8 @@ function formatNumber(value: number, locale: string, maxDigits = 0) {
 }
 
 function formatWon(value: number, locale: string) {
+  // Korean readers write amounts as "614,411원", not with the ₩ sign.
+  if (isKo(locale)) return `${Math.round(value).toLocaleString("ko-KR")}원`;
   return new Intl.NumberFormat(localeTag(locale), {
     style: "currency",
     currency: "KRW",
@@ -81,7 +84,7 @@ async function copyText(value: string) {
   if (!copied) throw new Error("Copy failed");
 }
 
-function ToolFrame({ locale, title, description, children }: {
+function ToolFrame({ title, description, children }: {
   locale: string;
   title: string;
   description: string;
@@ -90,9 +93,6 @@ function ToolFrame({ locale, title, description, children }: {
   return (
     <section className="tool-widget" aria-labelledby="korean-tool-widget-title">
       <header className="tool-widget__header">
-        <p className="tool-widget__eyebrow">
-          {t(locale, "기기에서 바로 계산", "Private, on-device utility")}
-        </p>
         <h2 id="korean-tool-widget-title">{title}</h2>
         <p>{description}</p>
       </header>
@@ -154,8 +154,8 @@ function ResetButton({ locale, onClick }: { locale: string; onClick: () => void 
 
 function SalaryConverter({ locale }: { locale: string }) {
   const [basis, setBasis] = useState<"annual" | "monthly" | "hourly">("annual");
-  const [amount, setAmount] = useState("42000000");
-  const [nonTaxable, setNonTaxable] = useState("200000");
+  const [amount, setAmount] = useState("42,000,000");
+  const [nonTaxable, setNonTaxable] = useState("200,000");
   const [deductionRate, setDeductionRate] = useState("12");
 
   const calculation = useMemo(() => {
@@ -186,11 +186,11 @@ function SalaryConverter({ locale }: { locale: string }) {
             <option value="hourly">{t(locale, "시급", "Hourly wage")}</option>
           </select>
         </Field>
-        <Field label={t(locale, "세전 금액 (원)", "Gross amount (KRW)")}>
-          <input className="tool-input" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} />
+        <Field label={t(locale, "세전 금액", "Gross amount")}>
+          <MoneyInput locale={locale} value={amount} onChange={setAmount} />
         </Field>
-        <Field label={t(locale, "월 비과세액 (원)", "Monthly non-taxable amount (KRW)")}>
-          <input className="tool-input" inputMode="decimal" value={nonTaxable} onChange={(event) => setNonTaxable(event.target.value)} />
+        <Field label={t(locale, "월 비과세액", "Monthly non-taxable amount")}>
+          <MoneyInput locale={locale} value={nonTaxable} onChange={setNonTaxable} />
         </Field>
         <Field label={t(locale, "사용자 공제율 (%)", "Custom deduction rate (%)")}>
           <input className="tool-input" inputMode="decimal" value={deductionRate} onChange={(event) => setDeductionRate(event.target.value)} />
@@ -206,7 +206,7 @@ function SalaryConverter({ locale }: { locale: string }) {
         </div> : null}
       </ResultPanel>
       <p className="tool-disclaimer">{t(locale, "실제 세금과 4대보험을 계산하지 않는 단순 추정치입니다. 급여명세서와 공식 계산 결과를 확인하세요.", "This is a simple estimate, not an exact tax or social-insurance calculation. Check your payslip and official results.")}</p>
-      <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={() => { setBasis("annual"); setAmount("42000000"); setNonTaxable("200000"); setDeductionRate("12"); }} /></Actions>
+      <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={() => { setBasis("annual"); setAmount("42,000,000"); setNonTaxable("200,000"); setDeductionRate("12"); }} /></Actions>
     </ToolFrame>
   );
 }
@@ -214,7 +214,7 @@ function SalaryConverter({ locale }: { locale: string }) {
 function SeverancePayCalculator({ locale }: { locale: string }) {
   const [startDate, setStartDate] = useState("2024-01-01");
   const [endDate, setEndDate] = useState("2026-01-01");
-  const [wageTotal, setWageTotal] = useState("9000000");
+  const [wageTotal, setWageTotal] = useState("9,000,000");
   const [periodDays, setPeriodDays] = useState("92");
   const [ordinaryDailyWage, setOrdinaryDailyWage] = useState("");
 
@@ -243,9 +243,9 @@ function SeverancePayCalculator({ locale }: { locale: string }) {
       <div className="tool-grid tool-grid--2">
         <Field label={t(locale, "입사일", "Employment start date")}><input className="tool-input" type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} /></Field>
         <Field label={t(locale, "마지막 근무일", "Last working day")} hint={t(locale, "마지막으로 근무한 날을 계속근로일에 포함합니다.", "The final day worked is included in the service period.")}><input className="tool-input" type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} /></Field>
-        <Field label={t(locale, "퇴직 전 3개월 임금 총액 (원)", "Wages in final 3 calendar months (KRW)")}><input className="tool-input" inputMode="decimal" value={wageTotal} onChange={(event) => setWageTotal(event.target.value)} /></Field>
+        <Field label={t(locale, "퇴직 전 3개월 임금 총액", "Wages in final 3 calendar months")}><MoneyInput locale={locale} value={wageTotal} onChange={setWageTotal} /></Field>
         <Field label={t(locale, "해당 3개월의 역일수", "Calendar days in that period")} hint={t(locale, "월별 날짜를 합친 실제 역일수를 입력하세요.", "Enter the actual calendar-day total for those months.")}><input className="tool-input" inputMode="numeric" value={periodDays} onChange={(event) => setPeriodDays(event.target.value)} /></Field>
-        <Field label={t(locale, "통상 일급 (선택, 원)", "Ordinary daily wage (optional, KRW)")} hint={t(locale, "평균임금보다 높을 때 대체 적용합니다.", "Used when it is higher than average daily wage.")}><input className="tool-input" inputMode="decimal" value={ordinaryDailyWage} onChange={(event) => setOrdinaryDailyWage(event.target.value)} /></Field>
+        <Field label={t(locale, "통상 일급", "Ordinary daily wage")} hint={t(locale, "평균임금보다 높을 때 대체 적용합니다.", "Used when it is higher than average daily wage.")}><MoneyInput locale={locale} value={ordinaryDailyWage} onChange={setOrdinaryDailyWage} placeholder={t(locale, "선택", "Optional")} /></Field>
       </div>
       <ErrorMessage>{calculation.error}</ErrorMessage>
       <ResultPanel label={t(locale, "예상 퇴직금", "Estimated severance pay")} primary={calculation.value ? formatWon(calculation.value.severance, locale) : "-"}>
@@ -257,13 +257,13 @@ function SeverancePayCalculator({ locale }: { locale: string }) {
         </div> : null}
       </ResultPanel>
       <p className="tool-disclaimer">{t(locale, "주 15시간 이상 근무와 1년 이상 계속근로를 가정합니다. 상여금, 연차수당, 휴직, 제외 기간 등 실제 평균임금 산정 요소는 노무 전문가 또는 고용노동부에서 확인하세요.", "Assumes at least 15 weekly hours and one year of continuous service. Bonuses, leave pay, absences, and excluded periods can change the legal result. Confirm with the labor authority or a qualified adviser.")}</p>
-      <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={() => { setStartDate("2024-01-01"); setEndDate("2026-01-01"); setWageTotal("9000000"); setPeriodDays("92"); setOrdinaryDailyWage(""); }} /></Actions>
+      <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={() => { setStartDate("2024-01-01"); setEndDate("2026-01-01"); setWageTotal("9,000,000"); setPeriodDays("92"); setOrdinaryDailyWage(""); }} /></Actions>
     </ToolFrame>
   );
 }
 
 function FourMajorInsuranceCalculator({ locale }: { locale: string }) {
-  const [monthlySalary, setMonthlySalary] = useState("3000000");
+  const [monthlySalary, setMonthlySalary] = useState("3,000,000");
   const salary = parseNumber(monthlySalary);
   const inputError = salary === null
     ? t(locale, "월 보수액을 입력해 주세요.", "Enter monthly remuneration.")
@@ -289,7 +289,7 @@ function FourMajorInsuranceCalculator({ locale }: { locale: string }) {
 
   return (
     <ToolFrame locale={locale} title={t(locale, "4대보험 계산기", "Korean social insurance estimator")} description={t(locale, "2026년 근로자 부담 요율을 적용해 월 보험료와 공제 후 금액을 추정합니다.", "Estimate monthly employee contributions using the stated 2026 Korean social-insurance rates.")}>
-      <Field label={t(locale, "월 보수액 (원)", "Monthly remuneration (KRW)")}><input className="tool-input" inputMode="decimal" value={monthlySalary} onChange={(event) => setMonthlySalary(event.target.value)} /></Field>
+      <Field label={t(locale, "월 보수액", "Monthly remuneration")}><MoneyInput locale={locale} value={monthlySalary} onChange={setMonthlySalary} /></Field>
       <ErrorMessage>{error}</ErrorMessage>
       <ResultPanel label={t(locale, "근로자 부담 합계", "Estimated employee total")} primary={value ? formatWon(value.total, locale) : "-"}>
         {value ? <div className="tool-stat-grid">
@@ -301,7 +301,7 @@ function FourMajorInsuranceCalculator({ locale }: { locale: string }) {
         </div> : null}
       </ResultPanel>
       <p className="tool-disclaimer">{t(locale, "기준일: 2026년 7월 1일. 국민연금 기준소득월액은 410,000원에서 6,590,000원으로 제한했습니다. 건강보험 근로자 부담액은 월 10,080원에서 4,591,740원 범위로 적용하고, 장기요양은 건강보험료에 0.9448 ÷ 7.19를 곱했습니다. 산재보험은 사업주 전액 부담이라 제외했습니다. 가입 제외, 납부예외, 세금, 신고와 정산에 따라 실제 금액은 다를 수 있습니다.", "Basis date: July 1, 2026. The pension base is clamped from KRW 410,000 to KRW 6,590,000. The employee health contribution is limited from KRW 10,080 to KRW 4,591,740, and long-term care multiplies the health contribution by 0.9448 divided by 7.19. Workers compensation is employer-paid and excluded. Enrollment exclusions, payment exceptions, taxes, reporting, and adjustments can change the actual amount.")}</p>
-      <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={() => setMonthlySalary("3000000")} /></Actions>
+      <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={() => setMonthlySalary("3,000,000")} /></Actions>
     </ToolFrame>
   );
 }
@@ -347,7 +347,7 @@ function WeeklyHolidayPayCalculator({ locale }: { locale: string }) {
 
 function VatCalculator({ locale }: { locale: string }) {
   const [direction, setDirection] = useState<"supply" | "inclusive">("supply");
-  const [amount, setAmount] = useState("100000");
+  const [amount, setAmount] = useState("100,000");
   const [quantity, setQuantity] = useState("1");
   const [rounding, setRounding] = useState<"round" | "floor" | "ceil">("round");
   const rawAmount = parseNumber(amount);
@@ -375,14 +375,14 @@ function VatCalculator({ locale }: { locale: string }) {
     <ToolFrame locale={locale} title={t(locale, "부가세 계산기", "Korean VAT calculator")} description={t(locale, "10% 부가세의 공급가액과 세액, 합계금액을 양방향으로 계산합니다.", "Calculate Korean 10% VAT from either supply value or VAT-inclusive price.")}>
       <div className="tool-grid tool-grid--2">
         <Field label={t(locale, "입력 금액 종류", "Entered amount type")}><select className="tool-select" value={direction} onChange={(event) => setDirection(event.target.value as typeof direction)}><option value="supply">{t(locale, "공급가액", "Supply value")}</option><option value="inclusive">{t(locale, "부가세 포함 금액", "VAT-inclusive price")}</option></select></Field>
-        <Field label={t(locale, "개당 금액 (원)", "Amount per item (KRW)")}><input className="tool-input" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} /></Field>
+        <Field label={t(locale, "개당 금액", "Amount per item")}><MoneyInput locale={locale} value={amount} onChange={setAmount} /></Field>
         <Field label={t(locale, "수량", "Quantity")}><input className="tool-input" inputMode="numeric" value={quantity} onChange={(event) => setQuantity(event.target.value)} /></Field>
         <Field label={t(locale, "원 단위 처리", "KRW rounding")}><select className="tool-select" value={rounding} onChange={(event) => setRounding(event.target.value as typeof rounding)}><option value="round">{t(locale, "반올림", "Round to nearest")}</option><option value="floor">{t(locale, "버림", "Round down")}</option><option value="ceil">{t(locale, "올림", "Round up")}</option></select></Field>
       </div>
       <ErrorMessage>{error}</ErrorMessage>
       <ResultPanel label={t(locale, "부가세 포함 합계", "VAT-inclusive total")} primary={value ? formatWon(value.inclusive, locale) : "-"}>{value ? <div className="tool-stat-grid"><span><b>{formatWon(value.supply, locale)}</b>{t(locale, "공급가액", "supply value")}</span><span><b>{formatWon(value.vat, locale)}</b>{t(locale, "부가세 10%", "VAT at 10%")}</span></div> : null}</ResultPanel>
       <p className="tool-disclaimer">{t(locale, "선택한 원 단위 처리 방법을 수량 합계에 적용합니다. 실제 세금계산서의 품목별 반올림 방식에 따라 1원 이상 차이가 날 수 있습니다.", "The selected KRW rounding rule is applied to the quantity total. Item-level rounding on an actual tax invoice can produce a small difference.")}</p>
-      <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={() => { setDirection("supply"); setAmount("100000"); setQuantity("1"); setRounding("round"); }} /></Actions>
+      <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={() => { setDirection("supply"); setAmount("100,000"); setQuantity("1"); setRounding("round"); }} /></Actions>
     </ToolFrame>
   );
 }
@@ -688,12 +688,367 @@ function LottoNumberGenerator({ locale }: { locale: string }) {
   );
 }
 
+const YEAR_END_MONEY_DEFAULTS = {
+  totalSalary: "50,000,000",
+  prepaidIncomeTax: "3,000,000",
+  nationalPension: "",
+  socialInsurance: "",
+  creditCard: "15,000,000",
+  debitCash: "3,000,000",
+  cultureSports: "",
+  traditionalMarket: "",
+  publicTransport: "600,000",
+  housingSubscription: "",
+  insurancePremium: "1,000,000",
+  medical: "",
+  education: "",
+  donation: "",
+  pensionSavings: "",
+  irp: "",
+  monthlyRent: "",
+};
+const YEAR_END_COUNT_DEFAULTS = { children: "0", childCreditChildren: "0", parents: "0", seniors70: "0", disabled: "0" };
+
+type YearEndMoneyKey = keyof typeof YEAR_END_MONEY_DEFAULTS;
+type YearEndCountKey = keyof typeof YEAR_END_COUNT_DEFAULTS;
+
+function formatMoneyInput(raw: string) {
+  const digits = raw.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+  return digits ? Number(digits).toLocaleString("ko-KR") : "";
+}
+
+/** 50,000,000 -> "5,000만원", 152,005,600 -> "1억 5,200만 5,600원" */
+function koreanWonReading(value: number) {
+  const eok = Math.floor(value / 100_000_000);
+  const man = Math.floor((value % 100_000_000) / 10_000);
+  const rest = Math.floor(value % 10_000);
+  const parts = [
+    eok ? `${eok.toLocaleString("ko-KR")}억` : "",
+    man ? `${man.toLocaleString("ko-KR")}만` : "",
+    rest ? rest.toLocaleString("ko-KR") : "",
+  ].filter(Boolean);
+  return parts.length ? `${parts.join(" ")}원` : "0원";
+}
+
+function MoneyInput({ locale, value, onChange, placeholder }: {
+  locale: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+}) {
+  const amount = parseNumber(value);
+  return (
+    <span className="tool-money">
+      <span className="tool-money__control">
+        <input
+          className="tool-input"
+          inputMode="numeric"
+          autoComplete="off"
+          value={value}
+          placeholder={placeholder ?? "0"}
+          onChange={(event) => {
+            const element = event.target;
+            const caret = element.selectionStart ?? element.value.length;
+            const digitsBefore = element.value.slice(0, caret).replace(/\D/g, "").length;
+            const next = formatMoneyInput(element.value);
+            onChange(next);
+            // Keep the caret after the same digit once thousands separators move.
+            requestAnimationFrame(() => {
+              let position = 0;
+              for (let seen = 0; position < next.length && seen < digitsBefore; position += 1) {
+                if (/\d/.test(next[position])) seen += 1;
+              }
+              element.setSelectionRange(position, position);
+            });
+          }}
+        />
+        <span className="tool-money__unit" aria-hidden="true">{t(locale, "원", "KRW")}</span>
+      </span>
+      {isKo(locale) && amount !== null && amount >= 10_000 ? <span className="tool-money__reading">{koreanWonReading(amount)}</span> : null}
+    </span>
+  );
+}
+
+function computeYearEndTax(
+  locale: string,
+  money: Record<YearEndMoneyKey, string>,
+  counts: Record<YearEndCountKey, string>,
+  flags: { hasSpouse: boolean; singleParent: boolean; marriageCredit: boolean; birthOrder: BirthOrder },
+) {
+  const amounts = {} as Record<YearEndMoneyKey, number | null>;
+  for (const key of Object.keys(YEAR_END_MONEY_DEFAULTS) as YearEndMoneyKey[]) {
+    const raw = money[key].trim();
+    const parsed = raw ? parseNumber(raw) : (key === "nationalPension" || key === "socialInsurance" ? null : 0);
+    if (raw && (parsed === null || parsed < 0 || parsed > MAX_MONEY_INPUT)) {
+      return { error: t(locale, "금액은 0 이상의 숫자로 입력해 주세요.", "Enter amounts as non-negative numbers."), value: null };
+    }
+    amounts[key] = parsed;
+  }
+  const people = {} as Record<YearEndCountKey, number>;
+  for (const key of Object.keys(YEAR_END_COUNT_DEFAULTS) as YearEndCountKey[]) {
+    const parsed = parseNumber(counts[key] || "0");
+    if (parsed === null || !Number.isInteger(parsed) || parsed < 0 || parsed > 20) {
+      return { error: t(locale, "인원은 0에서 20 사이의 정수로 입력해 주세요.", "Enter head counts as whole numbers from 0 to 20."), value: null };
+    }
+    people[key] = parsed;
+  }
+  if (!amounts.totalSalary) return { error: t(locale, "총급여를 입력하면 결과가 바로 계산됩니다.", "Enter total salary to see the result."), value: null };
+  if (people.childCreditChildren > people.children) {
+    return { error: t(locale, "자녀세액공제 대상 자녀는 20세 이하 자녀 수보다 많을 수 없습니다.", "Child-credit children cannot exceed children aged 20 or younger."), value: null };
+  }
+  const value = calculateYearEndTax({
+    totalSalary: amounts.totalSalary,
+    prepaidIncomeTax: amounts.prepaidIncomeTax ?? 0,
+    hasSpouse: flags.hasSpouse,
+    children: people.children,
+    childCreditChildren: people.childCreditChildren,
+    birthOrder2026: flags.birthOrder,
+    parents: people.parents,
+    seniors70: people.seniors70,
+    disabled: people.disabled,
+    singleParent: flags.singleParent,
+    nationalPension: amounts.nationalPension,
+    socialInsurance: amounts.socialInsurance,
+    creditCard: amounts.creditCard ?? 0,
+    debitCash: amounts.debitCash ?? 0,
+    cultureSports: amounts.cultureSports ?? 0,
+    traditionalMarket: amounts.traditionalMarket ?? 0,
+    publicTransport: amounts.publicTransport ?? 0,
+    housingSubscription: amounts.housingSubscription ?? 0,
+    insurancePremium: amounts.insurancePremium ?? 0,
+    medical: amounts.medical ?? 0,
+    education: amounts.education ?? 0,
+    donation: amounts.donation ?? 0,
+    pensionSavings: amounts.pensionSavings ?? 0,
+    irp: amounts.irp ?? 0,
+    monthlyRent: amounts.monthlyRent ?? 0,
+    marriageCredit: flags.marriageCredit,
+  });
+  return { error: "", value, totalSalary: amounts.totalSalary, prepaid: amounts.prepaidIncomeTax ?? 0 };
+}
+
+function Stepper({ id, locale, label, hint, value, onChange }: {
+  id: string;
+  locale: string;
+  label: string;
+  hint?: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const count = Math.max(0, Math.floor(parseNumber(value) ?? 0));
+  const labelId = `${id}-label`;
+  return (
+    <div className="tool-field">
+      <span className="tool-field__label" id={labelId}>{label}</span>
+      <span className="tool-stepper" role="group" aria-labelledby={labelId}>
+        <button type="button" className="tool-stepper__button" aria-label={t(locale, "하나 줄이기", "Decrease")} disabled={count <= 0} onClick={() => onChange(String(count - 1))}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" /></svg>
+        </button>
+        <input className="tool-stepper__input" inputMode="numeric" aria-labelledby={labelId} value={value} onChange={(event) => onChange(event.target.value.replace(/\D/g, "").slice(0, 2))} />
+        <button type="button" className="tool-stepper__button" aria-label={t(locale, "하나 늘리기", "Increase")} disabled={count >= 20} onClick={() => onChange(String(count + 1))}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" /></svg>
+        </button>
+      </span>
+      {hint ? <span className="tool-field__hint">{hint}</span> : null}
+    </div>
+  );
+}
+
+function YearEndTaxCalculator({ locale }: { locale: string }) {
+  const [money, setMoney] = useState(YEAR_END_MONEY_DEFAULTS);
+  const [counts, setCounts] = useState(YEAR_END_COUNT_DEFAULTS);
+  const [hasSpouse, setHasSpouse] = useState(false);
+  const [singleParent, setSingleParent] = useState(false);
+  const [marriageCredit, setMarriageCredit] = useState(false);
+  const [birthOrder, setBirthOrder] = useState<BirthOrder>("none");
+  const resultRef = useRef<HTMLElement>(null);
+  const [resultInView, setResultInView] = useState(false);
+
+  useEffect(() => {
+    const element = resultRef.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setResultInView(entry.isIntersecting), { threshold: 0.15 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const calculation = computeYearEndTax(locale, money, counts, { hasSpouse, singleParent, marriageCredit, birthOrder });
+
+  const moneyField = (key: YearEndMoneyKey, label: string, hint?: string) => (
+    <Field label={label} hint={hint}>
+      <MoneyInput
+        locale={locale}
+        value={money[key]}
+        placeholder={key === "nationalPension" || key === "socialInsurance" ? t(locale, "비우면 자동 계산", "Blank = estimate") : undefined}
+        onChange={(next) => setMoney({ ...money, [key]: next })}
+      />
+    </Field>
+  );
+  const countField = (key: YearEndCountKey, label: string, hint?: string) => (
+    <Stepper id={`yet-${key}`} locale={locale} label={label} hint={hint} value={counts[key]} onChange={(next) => setCounts({ ...counts, [key]: next })} />
+  );
+
+  const value = calculation.value;
+  const refund = value ? -value.balance : 0;
+  const isRefund = refund >= 0;
+  const resultLabel = isRefund ? t(locale, "예상 환급액", "Estimated refund") : t(locale, "예상 추가 납부액", "Estimated amount due");
+  const prepaid = value ? calculation.prepaid ?? 0 : 0;
+  const prepaidWithLocal = prepaid + Math.floor(prepaid * 0.1);
+  const incomeDeductions = value
+    ? value.personalDeduction + value.pensionDeduction + value.insuranceDeduction + value.cardDeduction + value.housingSubscriptionDeduction
+    : 0;
+  const taxCredits = value
+    ? value.earnedIncomeCredit + value.childCredit + value.pensionAccountCredit + value.specialCredit + value.rentCredit + value.marriageCredit
+    : 0;
+  const summary = value
+    ? [
+      `${resultLabel}: ${formatWon(Math.abs(refund), locale)}`,
+      `${t(locale, "과세표준", "Tax base")}: ${formatWon(value.taxBase, locale)}`,
+      `${t(locale, "산출세액", "Calculated tax")}: ${formatWon(value.calculatedTax, locale)}`,
+      `${t(locale, "결정세액(소득세)", "Determined income tax")}: ${formatWon(value.determinedTax, locale)}`,
+      `${t(locale, "지방소득세", "Local income tax")}: ${formatWon(value.localTax, locale)}`,
+    ].join("\n")
+    : "";
+
+  const reset = () => {
+    setMoney(YEAR_END_MONEY_DEFAULTS);
+    setCounts(YEAR_END_COUNT_DEFAULTS);
+    setHasSpouse(false);
+    setSingleParent(false);
+    setMarriageCredit(false);
+    setBirthOrder("none");
+  };
+
+  const row = (label: string, amount: number, kind: "plain" | "minus" | "plus" | "total" = "plain") => (
+    <div className={`yet-steps__row yet-steps__row--${kind}`}>
+      <dt>{label}</dt>
+      <dd>{kind === "minus" ? "−" : kind === "plus" ? "+" : ""}{formatWon(amount, locale)}</dd>
+    </div>
+  );
+
+  return (
+    <ToolFrame locale={locale} title={t(locale, "2026년 귀속 연말정산 환급액 계산기", "2026 Korean year-end tax settlement estimator")} description={t(locale, "총급여, 부양가족, 카드 사용액과 공제 항목을 넣으면 결정세액과 예상 환급액을 계산합니다.", "Enter salary, dependants, card spending, and deductions to estimate determined tax and your refund.")}>
+      <div className="yet-layout">
+        <div className="yet-form">
+          <fieldset className="tool-section">
+            <legend>{t(locale, "급여와 이미 낸 세금", "Salary and tax already withheld")}</legend>
+            <div className="tool-grid tool-grid--2">
+              {moneyField("totalSalary", t(locale, "총급여", "Total taxable salary"), t(locale, "식대 등 비과세를 뺀 1년 급여", "Annual pay excluding non-taxable items"))}
+              {moneyField("prepaidIncomeTax", t(locale, "이미 낸 소득세", "Income tax withheld"), t(locale, "급여명세서 소득세의 1년 합계, 지방소득세 제외", "Annual withheld income tax, excluding local tax"))}
+              {moneyField("nationalPension", t(locale, "국민연금", "National pension"), t(locale, "1년 납부액", "Annual contributions"))}
+              {moneyField("socialInsurance", t(locale, "건강·장기요양·고용보험", "Health, care, employment insurance"), t(locale, "1년 근로자 부담액", "Annual employee share"))}
+            </div>
+          </fieldset>
+
+          <fieldset className="tool-section">
+            <legend>{t(locale, "부양가족", "Dependants")}</legend>
+            <div className="tool-checks">
+              <label className="tool-check"><input type="checkbox" checked={hasSpouse} onChange={(event) => setHasSpouse(event.target.checked)} />{t(locale, "배우자 공제 (배우자 연 소득금액 100만 원 이하)", "Spouse deduction (spouse income up to KRW 1M)")}</label>
+              <label className="tool-check"><input type="checkbox" checked={singleParent} onChange={(event) => setSingleParent(event.target.checked)} />{t(locale, "한부모", "Single parent")}</label>
+              <label className="tool-check"><input type="checkbox" checked={marriageCredit} onChange={(event) => setMarriageCredit(event.target.checked)} />{t(locale, "2026년에 혼인신고 (혼인세액공제 50만 원)", "Married in 2026 (KRW 500,000 credit)")}</label>
+            </div>
+            <div className="tool-grid tool-grid--2">
+              {countField("children", t(locale, "20세 이하 자녀", "Children 20 or younger"), t(locale, "2006년 이후 출생", "Born 2006 or later"))}
+              {countField("childCreditChildren", t(locale, "그중 자녀세액공제 대상", "Of those, child-credit eligible"), t(locale, "2026년 귀속은 9세 이상, 2006~2016년생", "Age 9+ for 2026, born 2006–2016"))}
+              {countField("parents", t(locale, "60세 이상 부모", "Parents aged 60+"))}
+              {countField("seniors70", t(locale, "부양가족 중 70세 이상", "Dependants aged 70+"))}
+              {countField("disabled", t(locale, "부양가족 중 장애인", "Dependants with a disability"))}
+              <Field label={t(locale, "2026년 출생·입양", "Born or adopted in 2026")}>
+                <select className="tool-select" value={birthOrder} onChange={(event) => setBirthOrder(event.target.value as BirthOrder)}>
+                  <option value="none">{t(locale, "없음", "None")}</option>
+                  <option value="first">{t(locale, "첫째 (30만 원)", "First child")}</option>
+                  <option value="second">{t(locale, "둘째 (50만 원)", "Second child")}</option>
+                  <option value="thirdPlus">{t(locale, "셋째 이상 (70만 원)", "Third or later")}</option>
+                </select>
+              </Field>
+            </div>
+          </fieldset>
+
+          <fieldset className="tool-section">
+            <legend>{t(locale, "카드·현금영수증 사용액", "Card and cash-receipt spending")}</legend>
+            <div className="tool-grid tool-grid--2">
+              {moneyField("creditCard", t(locale, "신용카드", "Credit card"), t(locale, "공제율 15%", "15% rate"))}
+              {moneyField("debitCash", t(locale, "체크카드·현금영수증", "Debit card and cash receipts"), t(locale, "공제율 30%", "30% rate"))}
+              {moneyField("traditionalMarket", t(locale, "전통시장", "Traditional markets"), t(locale, "공제율 40%", "40% rate"))}
+              {moneyField("publicTransport", t(locale, "대중교통", "Public transport"), t(locale, "공제율 40%", "40% rate"))}
+              {moneyField("cultureSports", t(locale, "도서·공연·박물관·헬스장·수영장", "Books, shows, museums, gyms, pools"), t(locale, "총급여 7천만 원 이하면 30%", "30% when salary is KRW 70M or less"))}
+              {moneyField("housingSubscription", t(locale, "주택청약종합저축", "Housing subscription savings"), t(locale, "무주택 세대주, 총급여 7천만 원 이하", "Homeless household heads, salary up to KRW 70M"))}
+            </div>
+          </fieldset>
+
+          <fieldset className="tool-section">
+            <legend>{t(locale, "세액공제 항목", "Tax-credit items")}</legend>
+            <div className="tool-grid tool-grid--2">
+              {moneyField("pensionSavings", t(locale, "연금저축", "Pension savings"), t(locale, "연 600만 원까지", "Up to KRW 6M"))}
+              {moneyField("irp", t(locale, "IRP", "IRP"), t(locale, "연금저축과 합쳐 900만 원까지", "Up to KRW 9M combined"))}
+              {moneyField("insurancePremium", t(locale, "보장성 보험료", "Protection insurance"), t(locale, "100만 원까지 12%", "12% up to KRW 1M"))}
+              {moneyField("medical", t(locale, "의료비", "Medical expenses"), t(locale, "총급여의 3%를 넘는 금액의 15%", "15% above 3% of salary"))}
+              {moneyField("education", t(locale, "교육비", "Education"), t(locale, "1인당 한도 안의 금액", "Amount within per-person limits"))}
+              {moneyField("donation", t(locale, "기부금", "Donations"))}
+              {moneyField("monthlyRent", t(locale, "월세 (1년 합계)", "Rent paid this year"), t(locale, "무주택 세대, 총급여 8천만 원 이하", "Homeless household, salary up to KRW 80M"))}
+            </div>
+          </fieldset>
+        </div>
+
+        <aside className="yet-result" id="yet-result" ref={resultRef} aria-live="polite" aria-atomic="true">
+          {value ? (
+            <>
+              <p className="yet-result__label">{resultLabel}</p>
+              <p className={`yet-result__amount${isRefund ? "" : " yet-result__amount--due"}`}>{formatWon(Math.abs(refund), locale)}</p>
+              <p className="yet-result__note">{t(locale, "소득세와 지방소득세를 합친 금액입니다.", "Income tax plus local income tax.")}</p>
+              <dl className="yet-steps">
+                {row(t(locale, "총급여", "Total salary"), calculation.totalSalary ?? 0)}
+                {row(t(locale, "근로소득공제", "Earned income deduction"), value.earnedIncomeDeduction, "minus")}
+                {row(t(locale, "소득공제", "Income deductions"), incomeDeductions, "minus")}
+                {row(t(locale, "과세표준", "Tax base"), value.taxBase, "total")}
+                {row(t(locale, "산출세액", "Calculated tax"), value.calculatedTax)}
+                {row(t(locale, "세액공제", "Tax credits"), taxCredits, "minus")}
+                {row(t(locale, "결정세액", "Determined tax"), value.determinedTax, "total")}
+                {row(t(locale, "지방소득세", "Local income tax"), value.localTax, "plus")}
+                {row(t(locale, "이미 낸 세금", "Already withheld"), prepaidWithLocal, "minus")}
+              </dl>
+              <details className="yet-breakdown">
+                <summary>{t(locale, "공제 항목별 금액", "Deductions by item")}</summary>
+                <dl className="yet-steps">
+                  {row(t(locale, "인적공제", "Personal deductions"), value.personalDeduction)}
+                  {row(t(locale, "국민연금", "National pension"), value.pensionDeduction)}
+                  {row(t(locale, "건강·고용보험", "Health and employment insurance"), value.insuranceDeduction)}
+                  {row(t(locale, "카드 등 소득공제", "Card deduction"), value.cardDeduction)}
+                  {row(t(locale, "주택청약", "Housing subscription"), value.housingSubscriptionDeduction)}
+                  {row(t(locale, "근로소득세액공제", "Earned income credit"), value.earnedIncomeCredit)}
+                  {row(t(locale, "자녀·출산 세액공제", "Child and birth credits"), value.childCredit)}
+                  {row(t(locale, "연금계좌 세액공제", "Pension account credit"), value.pensionAccountCredit)}
+                  {row(value.usedStandardCredit ? t(locale, "표준세액공제", "Standard credit") : t(locale, "보험·의료·교육·기부", "Insurance, medical, education, donations"), value.specialCredit)}
+                  {row(t(locale, "월세 세액공제", "Rent credit"), value.rentCredit)}
+                  {row(t(locale, "혼인세액공제", "Marriage credit"), value.marriageCredit)}
+                </dl>
+                {value.usedStandardCredit ? <p>{t(locale, "항목별 공제보다 13만 원 표준세액공제가 유리해서 표준세액공제로 계산했습니다.", "The KRW 130,000 standard credit beats itemizing here, so it was applied.")}</p> : null}
+              </details>
+              <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={reset} /></Actions>
+            </>
+          ) : (
+            <p className="yet-result__empty" role="status">{calculation.error}</p>
+          )}
+        </aside>
+      </div>
+      <p className="tool-disclaimer">{t(locale, "2026년 귀속 세법으로 계산한 추정치입니다(2026-11-08 검토). 국회 심사 중인 개정안, 주택자금 공제, 중소기업 취업자 감면, 소비 증가분 추가공제, 정치·고향사랑 기부금 특례는 빠져 있습니다. 의료비는 한도 없는 본인 의료비로, 기부금은 일반 기부금으로 계산합니다. 최종 금액은 홈택스 연말정산 미리보기와 회사 정산 결과로 확인하세요.", "Estimate under 2026 rules, reviewed 2026-11-08. Pending reform bills, housing-loan deductions, SME employment reductions, spending-increase deductions, and special donation rules are excluded. Medical costs are treated as uncapped and donations as general donations. Confirm with Hometax and your employer.")}</p>
+      {value && !resultInView ? (
+        <a className="yet-mobilebar" href="#yet-result">
+          <span>{resultLabel}</span>
+          <strong className={isRefund ? "" : "yet-result__amount--due"}>{formatWon(Math.abs(refund), locale)}</strong>
+        </a>
+      ) : null}
+    </ToolFrame>
+  );
+}
+
 export function KoreanToolWidget({ slug, locale }: WidgetProps): ReactNode | null {
   const normalizedSlug = slug.toLowerCase().replace(/^\/+|\/+$/g, "").replace(/_/g, "-");
   switch (normalizedSlug) {
     case "salary-converter": return <SalaryConverter locale={locale} />;
     case "severance-pay": return <SeverancePayCalculator locale={locale} />;
     case "four-major-insurance": return <FourMajorInsuranceCalculator locale={locale} />;
+    case "year-end-tax-refund": return <YearEndTaxCalculator locale={locale} />;
     case "weekly-holiday-pay": return <WeeklyHolidayPayCalculator locale={locale} />;
     case "vat-calculator": return <VatCalculator locale={locale} />;
     case "pyeong-calculator": return <PyeongCalculator locale={locale} />;

@@ -211,7 +211,6 @@ function CopyButton({ value, locale }: { value: string; locale: string }) {
 }
 
 function ToolFrame({
-  locale,
   title,
   description,
   children,
@@ -224,9 +223,6 @@ function ToolFrame({
   return (
     <section className="tool-widget" aria-labelledby="tool-widget-title">
       <header className="tool-widget__header">
-        <p className="tool-widget__eyebrow">
-          {t(locale, "브라우저에서 안전하게 계산", "Private, on-device utility")}
-        </p>
         <h2 id="tool-widget-title">{title}</h2>
         <p>{description}</p>
       </header>
@@ -2335,6 +2331,7 @@ const KOREAN_TOOL_SLUGS = new Set([
   "salary-converter",
   "severance-pay",
   "four-major-insurance",
+  "year-end-tax-refund",
   "weekly-holiday-pay",
   "vat-calculator",
   "pyeong-calculator",

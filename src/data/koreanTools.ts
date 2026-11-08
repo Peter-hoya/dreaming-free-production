@@ -132,6 +132,60 @@ export const koreanTools: ToolDefinition[] = [
     },
   },
   {
+    slug: "year-end-tax-refund",
+    icon: "receipt",
+    category: "finance",
+    reviewedAt: "2026-11-08",
+    layout: "wide",
+    title: { ko: "연말정산 환급액 계산기", en: "Korean Year-End Tax Refund Calculator" },
+    short: {
+      ko: "2026년 귀속 기준으로 결정세액과 예상 환급액·추가 납부액을 계산합니다.",
+      en: "Estimate 2026 Korean year-end settlement tax and your expected refund or balance due.",
+    },
+    description: {
+      ko: "총급여, 부양가족, 신용카드 사용액, 보험료·의료비·교육비·기부금, 연금저축·IRP, 월세를 입력하면 2026년 귀속 세법으로 과세표준, 산출세액, 결정세액을 계산하고 기납부세액과 비교해 환급액을 추정합니다. 특별세액공제와 표준세액공제 중 유리한 쪽을 자동으로 고릅니다.",
+      en: "Enter salary, dependants, card spending, insurance, medical, education, donations, pension accounts, and rent to estimate the 2026 tax base, calculated tax, determined tax, and the refund against tax already withheld. The calculator picks whichever of itemized or standard credits is more favorable.",
+    },
+    guide: {
+      ko: ["급여명세서에서 1년 총급여와 소득세 원천징수 합계를 확인하세요.", "부양가족과 신용카드 사용액, 공제 항목을 입력하세요.", "예상 환급액과 항목별 공제액을 보고 홈택스 미리보기와 비교하세요."],
+      en: ["Find annual taxable salary and total withheld income tax on your payslips.", "Enter dependants, card spending, and deduction items.", "Review the refund and each deduction, then compare with Hometax."],
+    },
+    useCases: {
+      ko: ["12월 전에 연금저축·IRP 추가 납입 효과를 볼 때", "신용카드와 체크카드 사용 비율을 정할 때", "회사 연말정산 결과를 미리 가늠할 때"],
+      en: ["Testing extra pension contributions before year-end", "Balancing credit and debit card spending", "Previewing your employer's settlement"],
+    },
+    keywords: {
+      ko: ["연말정산 계산기", "연말정산 환급액 계산기", "2026 연말정산"],
+      en: ["Korea year-end tax calculator", "Korean tax refund calculator", "2026 year-end settlement Korea"],
+    },
+    sources: {
+      ko: [
+        { label: "국세청 연말정산 안내", url: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2304&cntntsId=7767" },
+        { label: "국가법령정보센터 소득세법", url: "https://www.law.go.kr/법령/소득세법" },
+        { label: "국가법령정보센터 조세특례제한법 제126조의2", url: "https://www.law.go.kr/법령/조세특례제한법/제126조의2" },
+      ],
+      en: [
+        { label: "National Tax Service year-end settlement guide", url: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2304&cntntsId=7767" },
+        { label: "Income Tax Act (Korean Law Information Center)", url: "https://www.law.go.kr/법령/소득세법" },
+        { label: "Restriction of Special Taxation Act art. 126-2", url: "https://www.law.go.kr/법령/조세특례제한법/제126조의2" },
+      ],
+    },
+    faqs: {
+      ko: [
+        { question: "2026년 귀속 연말정산에서 달라진 점은 무엇인가요?", answer: "자녀세액공제 대상이 8세 이상에서 9세 이상으로 바뀌고, 신용카드 등 소득공제 기본한도가 자녀 수에 따라 최대 400만 원(총급여 7천만 원 이하)까지 늘었습니다. 6세 이하 보육수당 비과세는 자녀 1명당 월 20만 원이 되었고, 주소가 다른 배우자도 월세 세액공제를 받을 수 있습니다." },
+        { question: "왜 표준세액공제가 적용되기도 하나요?", answer: "보험료 소득공제, 특별세액공제, 월세 세액공제를 받지 않으면 13만 원 표준세액공제를 받을 수 있습니다. 계산기는 두 방식의 결정세액을 모두 계산해 더 적은 쪽을 보여 줍니다." },
+        { question: "기납부세액은 어디서 확인하나요?", answer: "매달 급여명세서의 소득세 항목을 1년 동안 합친 금액입니다. 회사 급여 담당자나 홈택스 지급명세서에서도 확인할 수 있으며, 지방소득세는 따로 입력하지 않아도 10%로 계산합니다." },
+        { question: "계산 결과가 실제와 다를 수 있나요?", answer: "부양가족 요건, 의료비·교육비 대상자별 한도, 주택자금 공제, 중소기업 취업자 감면 등은 단순화했습니다. 최종 금액은 홈택스 연말정산 미리보기와 회사 정산 결과로 확인하세요." },
+      ],
+      en: [
+        { question: "What changed for 2026?", answer: "The child tax credit now starts at age 9 instead of 8, the card deduction base limit rises with the number of children (up to KRW 4M for salaries of KRW 70M or less), childcare allowances are non-taxable up to KRW 200,000 per child per month, and a spouse at a different address can also claim the rent credit." },
+        { question: "Why is the standard credit sometimes used?", answer: "If you do not claim the insurance income deduction, special tax credits, or the rent credit, you receive a KRW 130,000 standard credit instead. The calculator computes both and shows the lower tax." },
+        { question: "Where do I find tax already withheld?", answer: "Add up the income tax line on your monthly payslips, or ask payroll. Local income tax is calculated automatically at 10%." },
+        { question: "Can the result differ from my real settlement?", answer: "Yes. Dependant tests, per-person medical and education limits, housing-loan deductions, and SME reductions are simplified. Confirm with Hometax and your employer." },
+      ],
+    },
+  },
+  {
     slug: "weekly-holiday-pay",
     icon: "clock",
     category: "finance",

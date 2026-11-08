@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale,
     title: locale === "ko" ? "무료 온라인 계산기와 생활 도구" : "Free Online Calculators and Everyday Tools",
     description: locale === "ko"
-      ? "한국 생활 계산기, PDF, 시간대, 개발, 이미지, 글쓰기까지 30개 도구와 3개 무료 웹 게임을 브라우저에서 사용하세요."
-      : "Use 30 free browser tools plus 3 games for PDFs, time zones, finance, health, development, writing, images, and planning.",
+      ? "한국 생활 계산기, PDF, 시간대, 개발, 이미지, 글쓰기까지 31개 도구와 3개 무료 웹 게임을 브라우저에서 사용하세요."
+      : "Use 31 free browser tools plus 3 games for PDFs, time zones, finance, health, development, writing, images, and planning.",
     keywords: locale === "ko"
       ? ["무료 계산기", "온라인 도구", "생활 계산기", "모아툴"]
       : ["free online tools", "online calculator", "browser tools", "MoaTools"],
@@ -46,8 +46,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       "@id": `${absoluteUrl(`/${locale}`)}#webpage`,
       name: locale === "ko" ? "무료 온라인 계산기와 생활 도구" : "Free Online Calculators and Everyday Tools",
       description: locale === "ko"
-        ? "한국 생활 계산기, PDF, 시간대, 개발, 이미지, 글쓰기까지 30개 도구와 3개 무료 웹 게임을 브라우저에서 사용하세요."
-        : "Use 30 free browser tools plus 3 games for PDFs, time zones, finance, health, development, writing, images, and planning.",
+        ? "한국 생활 계산기, PDF, 시간대, 개발, 이미지, 글쓰기까지 31개 도구와 3개 무료 웹 게임을 브라우저에서 사용하세요."
+        : "Use 31 free browser tools plus 3 games for PDFs, time zones, finance, health, development, writing, images, and planning.",
       url: absoluteUrl(`/${locale}`),
       inLanguage: locale,
       isPartOf: { "@id": absoluteUrl("/ko#website") },
@@ -59,7 +59,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <section className="site-shell hero">
         <div className="hero-copy">
-          <p className="eyebrow">{copy.heroEyebrow}</p>
           <h1>{copy.heroTitle}</h1>
           <p>{copy.heroBody}</p>
           <div className="hero-actions">

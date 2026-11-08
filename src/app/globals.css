@@ -18,8 +18,8 @@
   --success: #326846;
   --shadow: 0 24px 70px rgba(63, 54, 44, 0.12);
   --shadow-soft: 0 12px 30px rgba(63, 54, 44, 0.09);
-  --radius-card: 20px;
-  --radius-control: 14px;
+  --radius-card: 14px;
+  --radius-control: 10px;
   --max: 1240px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
@@ -138,7 +138,7 @@ html[lang="ko"] .brand {
   letter-spacing: -0.02em;
 }
 
-html[lang="ko"] :where(.eyebrow, .section-kicker, .tool-widget__eyebrow) {
+html[lang="ko"] :where(.eyebrow, .section-kicker) {
   letter-spacing: 0.025em;
   text-transform: none;
 }
@@ -151,7 +151,6 @@ html[lang="en"] :where(.hero-copy > p:not(.eyebrow), .section-heading p, .conten
   line-height: 1.66;
 }
 
-html[lang="ko"] .tool-widget__header > p:not(.tool-widget__eyebrow),
 html[lang="ko"] .tool-card-copy p {
   line-height: 1.7;
 }
@@ -207,8 +206,13 @@ summary {
 }
 
 ::selection {
-  color: var(--accent-contrast);
-  background: var(--accent);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+input,
+textarea {
+  caret-color: var(--accent);
 }
 
 .sr-only {
@@ -393,11 +397,10 @@ summary {
 
 .hero {
   display: grid;
-  min-height: min(760px, calc(100dvh - 70px));
-  grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
   align-items: center;
-  gap: clamp(2rem, 7vw, 6rem);
-  padding-block: clamp(3rem, 8vw, 6rem);
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
 }
 
 .hero-copy {
@@ -415,17 +418,17 @@ summary {
 }
 
 .hero h1 {
-  max-width: 760px;
+  max-width: 16ch;
   margin: 0;
-  font-size: clamp(3.45rem, 8vw, 7.25rem);
-  font-weight: 750;
-  letter-spacing: -0.075em;
-  line-height: 0.94;
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
 }
 
 .hero-copy > p:not(.eyebrow) {
   max-width: 36rem;
-  margin: 1.7rem 0 0;
+  margin: 1.25rem 0 0;
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.18rem);
 }
@@ -489,19 +492,9 @@ summary {
   align-self: center;
   padding: clamp(1rem, 3vw, 1.8rem);
   border: 1px solid var(--line);
-  border-radius: 30px;
-  background: color-mix(in srgb, var(--accent-soft) 32%, var(--surface));
-  box-shadow: var(--shadow);
-}
-
-.search-stage::before {
-  content: "";
-  position: absolute;
-  inset: 14% -8% -10% 25%;
-  z-index: -1;
-  border-radius: 38px;
-  background: var(--accent-soft);
-  transform: rotate(4deg);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(23, 35, 30, 0.05), 0 16px 40px -22px rgba(23, 35, 30, 0.22);
 }
 
 .tool-search {
@@ -594,7 +587,7 @@ summary {
 }
 
 .section {
-  padding-block: clamp(4.5rem, 9vw, 8rem);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
 }
 
 .section-toned {
@@ -616,10 +609,10 @@ summary {
 .section-heading h2,
 .content-heading h2 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 730;
-  letter-spacing: -0.055em;
-  line-height: 1.03;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
 }
 
 .section-heading p,
@@ -775,72 +768,39 @@ summary {
   color: var(--muted);
 }
 
-.tool-grid {
+.tool-card-grid {
   display: grid;
-  grid-auto-flow: dense;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
 .tool-card {
-  position: relative;
-  display: flex;
-  min-height: 230px;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  overflow: hidden;
-  padding: 1.35rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  padding: 1.1rem 1.15rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 180ms ease, background 180ms ease;
 }
 
 .tool-card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-  box-shadow: var(--shadow-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 22%, var(--surface));
 }
 
-.tool-card:nth-child(1),
-.tool-card:nth-child(6) {
-  grid-column: span 2;
-}
-
-.tool-card:nth-child(1) {
-  min-height: 320px;
-  background: var(--surface);
-}
-
-.tool-card:nth-child(6) {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.tool-card:nth-child(6) .tool-card-copy p,
-.tool-card:nth-child(6) .tool-card-meta {
-  color: color-mix(in srgb, var(--bg) 72%, transparent);
-}
-
-.tool-card:nth-child(6) .tool-icon {
-  background: color-mix(in srgb, var(--accent) 24%, transparent);
+.tool-card:hover h3 {
   color: var(--accent);
 }
 
-.tool-card-top,
-.tool-card-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
 .tool-card-copy h3 {
-  margin: 0 0 0.55rem;
-  font-size: 1.18rem;
-  font-weight: 760;
-  letter-spacing: -0.025em;
+  margin: 0.1rem 0 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  transition: color 180ms ease;
 }
 
 .tool-card-copy p {
@@ -852,12 +812,6 @@ summary {
   line-height: 1.62;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-
-.tool-card-meta {
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 700;
 }
 
 .games-grid {
@@ -1036,33 +990,183 @@ summary {
   color: var(--muted);
 }
 
-.tool-hero {
+/* Tool page: one readable column; long forms opt into the wide layout. */
+.tool-page {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(420px, 1.15fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: start;
-  padding-block: clamp(2.5rem, 6vw, 5rem);
+  gap: 1.5rem;
+  width: min(calc(100% - 2rem), 760px);
+  padding-block: 2rem 1rem;
+}
+
+.tool-page--wide {
+  width: min(calc(100% - 2rem), 1120px);
 }
 
 .tool-intro {
-  position: sticky;
-  top: 106px;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.tool-intro h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.tool-intro > p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.tool-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.25rem 0 0;
+  color: var(--faint);
+  font-size: 0.8125rem;
 }
 
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 1.6rem;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.breadcrumbs a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 160ms ease;
+}
+
+.breadcrumbs a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* Reference content below a tool reads as a document, not a card grid. */
+.tool-doc {
+  gap: 0;
+  padding-block: 1.5rem 4rem;
+}
+
+.tool-doc > section,
+.tool-doc > nav {
+  max-width: 760px;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.tool-doc > section:first-child {
+  border-top: 0;
+}
+
+.tool-doc h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 740;
+  letter-spacing: -0.025em;
+}
+
+.tool-doc p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.tool-doc__steps,
+.tool-doc__list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+}
+
+.tool-doc__steps {
+  list-style: decimal;
+}
+
+.tool-doc__list {
+  list-style: disc;
+}
+
+.tool-doc__steps li,
+.tool-doc__list li {
+  padding-left: 0.25rem;
+}
+
+.tool-doc__steps li::marker {
+  color: var(--accent);
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-doc__list li::marker {
+  color: var(--accent);
+}
+
+.tool-doc__sources {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-doc__sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--accent);
+  font-weight: 640;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.tool-doc__related ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-doc__related a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.75rem 0.5rem;
+  margin-inline: -0.5rem;
+  border-radius: var(--radius-control);
+  transition: background 160ms ease;
+}
+
+.tool-doc__related a:hover {
+  background: var(--bg-soft);
+}
+
+.tool-doc__related strong {
+  display: block;
+  font-weight: 700;
+}
+
+.tool-doc__related small {
+  display: block;
   color: var(--muted);
   font-size: 0.85rem;
 }
 
-.breadcrumbs a:hover {
-  color: var(--accent);
-}
-
-.tool-intro h1,
 .game-page-header h1,
 .legal-header h1 {
   margin: 1.25rem 0 1rem;
@@ -1072,12 +1176,6 @@ summary {
   line-height: 0.98;
 }
 
-.tool-intro h1 {
-  font-size: clamp(2.6rem, 4.5vw, 4.3rem);
-  word-break: keep-all;
-}
-
-.tool-intro > p,
 .game-page-header > p,
 .legal-header > p {
   max-width: 62ch;
@@ -1106,15 +1204,15 @@ summary {
 
 /* Tool widget component contract */
 .tool-widget {
+  position: relative;
   display: grid;
   min-width: 0;
-  min-height: 440px;
-  gap: 1.35rem;
-  padding: clamp(1rem, 3vw, 1.6rem);
+  gap: 1.25rem;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: 16px;
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: 0 1px 2px rgba(23, 35, 30, 0.05), 0 12px 32px -18px rgba(23, 35, 30, 0.18);
 }
 
 .tool-widget--loading {
@@ -1141,39 +1239,14 @@ summary {
   border: 1px solid var(--line);
 }
 
+/* The page H1 and intro already name the tool; keep the widget heading for assistive tech only. */
 .tool-widget__header {
-  display: grid;
-  gap: 0.45rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.tool-widget__header h2,
-.tool-widget__header p,
-.tool-widget__eyebrow {
-  margin: 0;
-}
-
-.tool-widget__header h2 {
-  font-size: clamp(1.25rem, 3vw, 1.65rem);
-  font-weight: 760;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-}
-
-.tool-widget__header > p:not(.tool-widget__eyebrow) {
-  max-width: 64ch;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.62;
-}
-
-.tool-widget__eyebrow {
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 780;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .tool-widget__body,
@@ -1233,6 +1306,12 @@ summary {
 .tool-select,
 .tool-output-box {
   padding: 0.72rem 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-input:hover:not(:focus),
+.tool-select:hover:not(:focus) {
+  border-color: color-mix(in srgb, var(--control-line) 60%, var(--ink));
 }
 
 .tool-textarea {
@@ -1555,6 +1634,323 @@ summary {
   font-size: 0.76rem;
 }
 
+/* Grouped form sections */
+.tool-section {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.tool-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.tool-section > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.25rem;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+}
+
+.tool-section > legend + * {
+  clear: both;
+}
+
+/* Money input: thousands separators, unit suffix, and a Korean reading. */
+.tool-money {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.tool-money__control {
+  position: relative;
+  display: block;
+}
+
+.tool-money .tool-input {
+  padding-right: 2.6rem;
+  text-align: right;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.tool-money .tool-input::placeholder {
+  font-weight: 400;
+}
+
+.tool-money__unit {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.tool-money__reading {
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 640;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Count stepper */
+.tool-stepper {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+  min-height: 3rem;
+  overflow: hidden;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tool-stepper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.tool-stepper__button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.tool-stepper__button svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.tool-stepper__button:hover:not(:disabled) {
+  background: var(--bg-soft);
+}
+
+.tool-stepper__button:disabled {
+  color: var(--control-line);
+  cursor: not-allowed;
+}
+
+.tool-stepper__button:focus-visible {
+  outline-offset: -3px;
+}
+
+.tool-stepper__input {
+  min-width: 0;
+  border: 0;
+  border-inline: 1px solid var(--line);
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-checks {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.tool-checks .tool-check {
+  align-items: flex-start;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tool-checks .tool-check input {
+  flex: none;
+  margin-top: 0.3em;
+}
+
+/* Year-end tax: form and a result panel that stays in view. */
+.yet-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.yet-form {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.yet-result {
+  position: sticky;
+  top: 5.5rem;
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+
+.yet-result__label,
+.yet-result__amount,
+.yet-result__note,
+.yet-result__empty {
+  margin: 0;
+}
+
+.yet-result__label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.yet-result__amount {
+  color: var(--success);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.yet-result__amount--due {
+  color: var(--danger);
+}
+
+.yet-result__note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.yet-result__empty {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.yet-steps {
+  display: grid;
+  margin: 1rem 0 0;
+}
+
+.yet-steps__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.yet-steps__row dt {
+  color: var(--muted);
+}
+
+.yet-steps__row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.yet-steps__row--total {
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.yet-steps__row--total dt {
+  color: var(--ink);
+}
+
+.yet-breakdown {
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.yet-breakdown summary {
+  padding-block: 0.75rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.yet-breakdown .yet-steps {
+  margin-top: 0;
+}
+
+.yet-breakdown p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.yet-result .tool-actions {
+  margin-top: 1rem;
+}
+
+.yet-mobilebar {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .yet-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .yet-result {
+    position: static;
+  }
+
+  .yet-mobilebar {
+    position: fixed;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    left: 0.75rem;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 8px 28px -10px rgba(23, 35, 30, 0.35);
+    font-size: 0.875rem;
+  }
+
+  .yet-mobilebar span {
+    color: var(--muted);
+  }
+
+  .yet-mobilebar strong {
+    color: var(--success);
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .yet-mobilebar strong.yet-result__amount--due {
+    color: var(--danger);
+  }
+}
+
 .tool-check {
   display: flex;
   align-items: center;
@@ -1578,12 +1974,11 @@ summary {
 }
 
 .tool-disclaimer {
+  max-width: 72ch;
   margin: 0;
-  padding-left: 0.75rem;
-  border-left: 3px solid var(--accent);
   color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.55;
+  font-size: 0.8125rem;
+  line-height: 1.6;
 }
 
 .tool-qr-preview {
@@ -2424,7 +2819,6 @@ summary {
   margin-bottom: 2.75rem;
   padding: clamp(1.2rem, 3vw, 1.75rem);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
   border-radius: var(--radius-card);
   background: var(--surface);
 }
@@ -2629,7 +3023,6 @@ summary {
 
 @media (max-width: 980px) {
   .hero,
-  .tool-hero,
   .trust-layout,
   .game-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -2652,7 +3045,7 @@ summary {
     position: static;
   }
 
-  .tool-grid {
+  .tool-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2734,7 +3127,7 @@ summary {
     padding-block: 4rem;
   }
 
-  .tool-grid,
+  .tool-card-grid,
   .games-grid,
   .article-grid,
   .related-grid,
@@ -2755,15 +3148,6 @@ summary {
     scrollbar-width: thin;
   }
 
-  .tool-card:nth-child(1),
-  .tool-card:nth-child(6) {
-    grid-column: span 1;
-  }
-
-  .tool-card,
-  .tool-card:nth-child(1) {
-    min-height: 220px;
-  }
 
   .tool-card-copy p {
     display: block;
@@ -2787,11 +3171,10 @@ summary {
     font-size: 2rem;
   }
 
-  .tool-hero {
-    padding-block: 2rem;
+  .tool-intro h1 {
+    font-size: 1.75rem;
   }
 
-  .tool-intro h1,
   .game-page-header h1,
   .legal-header h1 {
     font-size: clamp(2.75rem, 14vw, 4.8rem);

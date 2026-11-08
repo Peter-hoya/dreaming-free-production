@@ -193,7 +193,7 @@ for (const locale of ["ko", "en"]) {
 }
 
 const toolLocations = sitemapLocations.filter((location) => /^\/(ko|en)\/tools\/[^/]+$/.test(new URL(location).pathname));
-expect(toolLocations.length === 60, `/sitemap.xml contains all 60 localized tool URLs (received ${toolLocations.length})`);
+expect(toolLocations.length === 62, `/sitemap.xml contains all 62 localized tool URLs (received ${toolLocations.length})`);
 const localizedTitles = { ko: new Set(), en: new Set() };
 const localizedHeadings = { ko: new Set(), en: new Set() };
 const localizedDescriptions = { ko: new Set(), en: new Set() };
@@ -240,10 +240,10 @@ for (const location of toolLocations) {
 }
 
 for (const locale of ["ko", "en"]) {
-  expect(localizedPageCounts[locale] === 30, `all 30 ${locale} tool pages are present (received ${localizedPageCounts[locale]})`);
-  expect(localizedTitles[locale].size === 30, `all 30 ${locale} tool titles are unique (received ${localizedTitles[locale].size})`);
-  expect(localizedHeadings[locale].size === 30, `all 30 ${locale} tool H1 headings are unique (received ${localizedHeadings[locale].size})`);
-  expect(localizedDescriptions[locale].size === 30, `all 30 ${locale} tool descriptions are unique (received ${localizedDescriptions[locale].size})`);
+  expect(localizedPageCounts[locale] === 31, `all 31 ${locale} tool pages are present (received ${localizedPageCounts[locale]})`);
+  expect(localizedTitles[locale].size === 31, `all 31 ${locale} tool titles are unique (received ${localizedTitles[locale].size})`);
+  expect(localizedHeadings[locale].size === 31, `all 31 ${locale} tool H1 headings are unique (received ${localizedHeadings[locale].size})`);
+  expect(localizedDescriptions[locale].size === 31, `all 31 ${locale} tool descriptions are unique (received ${localizedDescriptions[locale].size})`);
 }
 
 const insurancePath = "/ko/tools/four-major-insurance";

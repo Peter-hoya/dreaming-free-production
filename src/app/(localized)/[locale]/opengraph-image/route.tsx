@@ -37,7 +37,7 @@ export async function GET(
                 {korean ? "Everyday answers, right away." : "The answer you need, now."}
               </div>
               <div style={{ color: "#626a64", fontSize: 27 }}>
-                {korean ? "30 tools in Korean and English · 3 free games" : "30 utilities and 3 free browser games"}
+                {korean ? "31 tools in Korean and English · 3 free games" : "31 utilities and 3 free browser games"}
               </div>
             </div>
           </div>

@@ -17,6 +17,7 @@ import {
   siteUrl,
   siteVerification,
 } from "@/lib/seo";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "../../globals.css";
 
 export const revalidate = 86400;

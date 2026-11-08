@@ -192,6 +192,20 @@ export const toolSearchMetadata = {
       queries: ["Korea social insurance calculator", "Korean pension calculator", "Korea health insurance calculator", "Korean payroll insurance calculator"],
     },
   },
+  "year-end-tax-refund": {
+    ko: {
+      heading: "연말정산 계산기",
+      title: "연말정산 계산기 2026 - 환급액·결정세액 미리 계산",
+      description: "2026년 귀속 세법 기준으로 총급여, 부양가족, 신용카드, 보험료·의료비·교육비, 연금저축·IRP, 월세를 넣어 결정세액과 예상 환급액을 계산합니다.",
+      queries: ["연말정산 계산기", "연말정산 환급액 계산기", "2026 연말정산 계산기", "연말정산 미리보기"],
+    },
+    en: {
+      heading: "Korea Year-End Tax Calculator",
+      title: "Korea Year-End Tax Calculator 2026 - Refund Estimate",
+      description: "Estimate your 2026 Korean year-end settlement: tax base, determined tax, and refund from salary, dependants, cards, deductions, and pension accounts.",
+      queries: ["Korea year-end tax calculator", "Korean tax refund calculator", "Korea year-end settlement 2026", "Korean income tax refund estimate"],
+    },
+  },
   "weekly-holiday-pay": {
     ko: {
       heading: "주휴수당 계산기",

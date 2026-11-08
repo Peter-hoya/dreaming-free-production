@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, CaretRight } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,6 +38,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
   if (!tool) notFound();
   const searchMetadata = getToolSearchMetadata(tool.slug, locale);
   const copy = siteCopy[locale];
+  const reviewedAt = tool.reviewedAt ?? "2026-07-21";
   const related = [
     ...tools.filter((candidate) => candidate.slug !== tool.slug && candidate.category === tool.category),
     ...tools.filter((candidate) => candidate.slug !== tool.slug && candidate.category !== tool.category),
@@ -57,7 +58,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
       description,
       url: pageUrl,
       inLanguage: locale,
-      dateModified: "2026-07-21",
+      dateModified: reviewedAt,
       isPartOf: { "@type": "WebSite", "@id": absoluteUrl("/ko#website"), name: "MoaTools", url: absoluteUrl("/ko") },
       breadcrumb: { "@id": breadcrumbId },
       mainEntity: { "@id": applicationId },
@@ -103,93 +104,78 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <section className="site-shell tool-hero">
+      <section className={`site-shell tool-page${tool.layout === "wide" ? " tool-page--wide" : ""}`}>
         <header className="tool-intro">
           <nav className="breadcrumbs" aria-label={locale === "ko" ? "현재 위치" : "Breadcrumb"}>
             <Link href={`/${locale}`}>{copy.backHome}</Link>
-            <span aria-hidden="true">/</span>
+            <CaretRight size={12} weight="bold" aria-hidden="true" />
             <Link href={`/${locale}/tools`}>{copy.allTools}</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{searchMetadata.heading}</span>
           </nav>
-          <ToolIcon name={tool.icon} large />
           <h1>{searchMetadata.heading}</h1>
           <p>{tool.short[locale]}</p>
-          <p className="reviewed"><CheckCircle size={16} weight="fill" aria-hidden="true" /> {copy.updated}: 2026-07-21</p>
+          <p className="tool-meta">
+            <span>{copy.updated} <time dateTime={reviewedAt}>{reviewedAt}</time></span>
+            <span>{locale === "ko" ? "입력값은 이 기기에서만 계산됩니다" : "Inputs stay on this device"}</span>
+          </p>
         </header>
         <ToolWidget slug={tool.slug} locale={locale} />
       </section>
 
       <AdSlot label={locale === "ko" ? "광고" : "Advertisement"} />
 
-      <section className="section-compact">
-        <div className="site-shell article-grid">
-          <article className="content-block">
-            <h2>{locale === "ko" ? "원리와 기준" : "Method and assumptions"}</h2>
-            <p>{tool.description[locale]}</p>
-          </article>
-          <article className="content-block">
-            <h2>{copy.toolGuide}</h2>
-            <ol className="numbered-list">
-              {tool.guide[locale].map((item) => <li key={item}>{item}</li>)}
-            </ol>
-          </article>
-          <article className="content-block">
-            <h2>{copy.useCases}</h2>
-            <ul className="use-case-grid">
-              {tool.useCases[locale].map((item) => (
-                <li key={item}><CheckCircle size={18} weight="fill" aria-hidden="true" /> <span>{item}</span></li>
+      <div className={`site-shell tool-page tool-doc${tool.layout === "wide" ? " tool-page--wide" : ""}`}>
+        <section>
+          <h2>{locale === "ko" ? "계산 기준" : "Method and assumptions"}</h2>
+          <p>{tool.description[locale]}</p>
+        </section>
+        <section>
+          <h2>{copy.toolGuide}</h2>
+          <ol className="tool-doc__steps">
+            {tool.guide[locale].map((item) => <li key={item}>{item}</li>)}
+          </ol>
+        </section>
+        <section>
+          <h2>{copy.useCases}</h2>
+          <ul className="tool-doc__list">
+            {tool.useCases[locale].map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+        {tool.sources?.[locale].length ? (
+          <section>
+            <h2>{locale === "ko" ? "공식 기준과 참고자료" : "Official references"}</h2>
+            <ul className="tool-doc__sources">
+              {tool.sources[locale].map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} target="_blank" rel="noreferrer noopener">
+                    {source.label}
+                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                  </a>
+                </li>
               ))}
             </ul>
-          </article>
-          <article className="content-block">
-            <h2>{locale === "ko" ? "결과를 확인하는 법" : "How to verify the result"}</h2>
-            <p>{locale === "ko"
-              ? "입력 단위와 기준일을 먼저 확인하고, 중요한 결정에 사용할 때는 공식 기관이나 원본 문서의 기준과 비교하세요. 반올림된 표시값이 필요하면 원본 계산값과 차이가 날 수 있습니다."
-              : "Check input units and reference dates first. For an important decision, compare the result with an official source or original document. A rounded display can differ slightly from the underlying value."}</p>
-          </article>
-          {tool.sources?.[locale].length ? (
-            <article className="content-block">
-              <h2>{locale === "ko" ? "공식 기준과 참고자료" : "Official references"}</h2>
-              <ul className="source-list">
-                {tool.sources[locale].map((source) => (
-                  <li key={source.url}>
-                    <a href={source.url} target="_blank" rel="noreferrer noopener">
-                      <span>{source.label}</span>
-                      <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ) : null}
-        </div>
-      </section>
-
-      <section className="section-compact">
-        <div className="site-shell">
-          <header className="section-heading"><h2>{copy.faqTitle}</h2></header>
+          </section>
+        ) : null}
+        <section>
+          <h2>{copy.faqTitle}</h2>
           <FaqList items={tool.faqs[locale]} />
-        </div>
-      </section>
-
-      <section className="section-compact">
-        <div className="site-shell">
-          <header className="section-heading"><h2>{copy.related}</h2></header>
-          <div className="related-grid">
+        </section>
+        <nav className="tool-doc__related" aria-labelledby="related-tools-title">
+          <h2 id="related-tools-title">{copy.related}</h2>
+          <ul>
             {related.map((relatedTool) => (
-              <Link className="related-card" href={`/${locale}/tools/${relatedTool.slug}`} key={relatedTool.slug}>
-                <ToolIcon name={relatedTool.icon} />
-                <span>
-                  <strong>{getToolSearchMetadata(relatedTool.slug, locale).heading}</strong>
-                  <small>{relatedTool.short[locale]}</small>
-                </span>
-                <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
-              </Link>
+              <li key={relatedTool.slug}>
+                <Link href={`/${locale}/tools/${relatedTool.slug}`}>
+                  <ToolIcon name={relatedTool.icon} />
+                  <span>
+                    <strong>{getToolSearchMetadata(relatedTool.slug, locale).heading}</strong>
+                    <small>{relatedTool.short[locale]}</small>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ul>
+        </nav>
+      </div>
       <JsonLd data={structuredData} />
     </>
   );
