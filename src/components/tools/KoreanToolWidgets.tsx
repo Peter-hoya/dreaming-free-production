@@ -2,6 +2,8 @@
 
 import KoreanLunarCalendar from "korean-lunar-calendar";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { MAX_MEDIAN_HOUSEHOLD, medianBandLabel, medianIncomeShare } from "@/data/medianIncome";
+import { formatManwon, isSalaryTableAmount, takeHomeFromAnnual } from "@/lib/payroll2026";
 import { calculateYearEndTax, type BirthOrder } from "@/lib/yearEndTax2026";
 
 type WidgetProps = { slug: string; locale: string };
@@ -153,60 +155,102 @@ function ResetButton({ locale, onClick }: { locale: string; onClick: () => void 
 }
 
 function SalaryConverter({ locale }: { locale: string }) {
-  const [basis, setBasis] = useState<"annual" | "monthly" | "hourly">("annual");
-  const [amount, setAmount] = useState("42,000,000");
+  const [basis, setBasis] = useState<"annual" | "monthly">("annual");
+  const [amount, setAmount] = useState("40,000,000");
   const [nonTaxable, setNonTaxable] = useState("200,000");
-  const [deductionRate, setDeductionRate] = useState("12");
+  const [family, setFamily] = useState("1");
+  const [children, setChildren] = useState("0");
 
-  const calculation = useMemo(() => {
+  const calculation = (() => {
     const rawAmount = parseNumber(amount);
-    const exempt = parseNumber(nonTaxable);
-    const rate = parseNumber(deductionRate);
-    if (rawAmount === null || exempt === null || rate === null) return { error: t(locale, "모든 칸에 숫자를 입력해 주세요.", "Enter a number in every field."), value: null };
-    if (rawAmount < 0 || exempt < 0 || rate < 0 || rate > 100) return { error: t(locale, "금액은 0 이상, 공제율은 0%에서 100% 사이여야 합니다.", "Amounts must be non-negative and the deduction rate must be from 0% to 100%."), value: null };
-    if (rawAmount > MAX_MONEY_INPUT || exempt > MAX_MONEY_INPUT) return { error: t(locale, "금액이 너무 큽니다. 원 단위 입력인지 확인해 주세요.", "An amount is too large. Check that the value is entered in KRW."), value: null };
-    const annual = basis === "annual" ? rawAmount : basis === "monthly" ? rawAmount * 12 : rawAmount * 209 * 12;
-    const monthly = annual / 12;
-    const hourly = monthly / 209;
-    const estimatedDeduction = Math.max(0, monthly - exempt) * rate / 100;
-    return { error: "", value: { annual, monthly, hourly, estimatedDeduction, takeHome: monthly - estimatedDeduction } };
-  }, [amount, basis, deductionRate, locale, nonTaxable]);
+    const exempt = nonTaxable.trim() ? parseNumber(nonTaxable) : 0;
+    const familyCount = parseNumber(family || "1");
+    const childCount = parseNumber(children || "0");
+    if (rawAmount === null || exempt === null || familyCount === null || childCount === null) return { error: t(locale, "숫자로 입력해 주세요.", "Enter numbers only."), value: null };
+    if (!rawAmount) return { error: t(locale, "연봉이나 월급을 입력하면 실수령액이 바로 계산됩니다.", "Enter a salary to see take-home pay."), value: null };
+    if (rawAmount > MAX_MONEY_INPUT || exempt > MAX_MONEY_INPUT) return { error: t(locale, "금액이 너무 큽니다. 원 단위인지 확인해 주세요.", "The amount is too large. Check that it is in KRW."), value: null };
+    if (familyCount < 1 || familyCount > 11 || childCount < 0 || childCount >= familyCount) {
+      return { error: t(locale, "부양가족은 본인 포함 1~11명, 자녀는 부양가족 수보다 적게 입력해 주세요.", "Use 1–11 household members including you, and fewer children than members."), value: null };
+    }
+    const annual = basis === "annual" ? rawAmount : rawAmount * 12;
+    return { error: "", value: takeHomeFromAnnual(annual, { nonTaxableMonthly: exempt, family: familyCount, children: childCount }) };
+  })();
 
-  const summary = calculation.value
-    ? `${t(locale, "연봉", "Annual")}: ${formatWon(calculation.value.annual, locale)}\n${t(locale, "월급", "Monthly")}: ${formatWon(calculation.value.monthly, locale)}\n${t(locale, "시급", "Hourly")}: ${formatWon(calculation.value.hourly, locale)}\n${t(locale, "월 예상 수령액", "Estimated monthly take-home")}: ${formatWon(calculation.value.takeHome, locale)}`
+  const value = calculation.value;
+  const tableAmount = value ? Math.round(value.annualSalary / 1_000_000) * 100 : 0;
+  const summary = value
+    ? [
+      `${t(locale, "월 실수령액", "Monthly take-home")}: ${formatWon(value.netMonthly, locale)}`,
+      `${t(locale, "공제 합계", "Total deductions")}: ${formatWon(value.totalDeduction, locale)}`,
+      `${t(locale, "연 실수령액", "Annual take-home")}: ${formatWon(value.netAnnual, locale)}`,
+    ].join("\n")
     : "";
+  const row = (label: string, amountValue: number, kind: "plain" | "minus" | "total" = "plain") => (
+    <div className={`yet-steps__row yet-steps__row--${kind}`}>
+      <dt>{label}</dt>
+      <dd>{kind === "minus" ? "−" : ""}{formatWon(amountValue, locale)}</dd>
+    </div>
+  );
 
   return (
-    <ToolFrame locale={locale} title={t(locale, "연봉, 월급, 시급 변환기", "Korean salary converter")} description={t(locale, "연봉과 월급, 시급을 209시간 기준으로 바꾸고 사용자 공제율로 월 예상 수령액을 계산합니다.", "Convert annual, monthly, and hourly pay using 209 monthly hours, then estimate take-home pay with your own deduction rate.")}>
-      <div className="tool-grid tool-grid--2">
-        <Field label={t(locale, "입력 기준", "Input basis")}>
-          <select className="tool-select" value={basis} onChange={(event) => setBasis(event.target.value as typeof basis)}>
-            <option value="annual">{t(locale, "연봉", "Annual salary")}</option>
-            <option value="monthly">{t(locale, "월급", "Monthly salary")}</option>
-            <option value="hourly">{t(locale, "시급", "Hourly wage")}</option>
-          </select>
-        </Field>
-        <Field label={t(locale, "세전 금액", "Gross amount")}>
-          <MoneyInput locale={locale} value={amount} onChange={setAmount} />
-        </Field>
-        <Field label={t(locale, "월 비과세액", "Monthly non-taxable amount")}>
-          <MoneyInput locale={locale} value={nonTaxable} onChange={setNonTaxable} />
-        </Field>
-        <Field label={t(locale, "사용자 공제율 (%)", "Custom deduction rate (%)")}>
-          <input className="tool-input" inputMode="decimal" value={deductionRate} onChange={(event) => setDeductionRate(event.target.value)} />
-        </Field>
+    <ToolFrame locale={locale} title={t(locale, "2026 연봉 실수령액 계산기", "2026 Korean salary take-home calculator")} description={t(locale, "연봉이나 월급을 넣으면 4대보험과 소득세를 뺀 월 실수령액을 계산합니다.", "Enter an annual or monthly salary to see take-home pay after social insurance and income tax.")}>
+      <div className="yet-layout">
+        <div className="yet-form">
+          <div className="tool-segmented" role="radiogroup" aria-label={t(locale, "입력 기준", "Input basis")}>
+            <button type="button" role="radio" aria-checked={basis === "annual"} onClick={() => setBasis("annual")}>{t(locale, "연봉", "Annual")}</button>
+            <button type="button" role="radio" aria-checked={basis === "monthly"} onClick={() => setBasis("monthly")}>{t(locale, "월급", "Monthly")}</button>
+          </div>
+          <Field label={basis === "annual" ? t(locale, "연봉 (세전)", "Annual salary (gross)") : t(locale, "월급 (세전)", "Monthly salary (gross)")} hint={t(locale, "퇴직금을 뺀 금액. 식대 등 비과세 포함", "Excluding severance; including non-taxable allowances")}>
+            <MoneyInput locale={locale} value={amount} onChange={setAmount} />
+          </Field>
+          <Field label={t(locale, "월 비과세액", "Monthly non-taxable pay")} hint={t(locale, "보통 식대 20만 원. 6세 이하 자녀 보육수당은 자녀당 월 20만 원", "Usually the KRW 200,000 meal allowance")}>
+            <MoneyInput locale={locale} value={nonTaxable} onChange={setNonTaxable} />
+          </Field>
+          <div className="tool-grid tool-grid--2">
+            <Stepper id="salary-family" locale={locale} label={t(locale, "부양가족 (본인 포함)", "Household incl. you")} value={family} onChange={setFamily} />
+            <Stepper id="salary-children" locale={locale} label={t(locale, "그중 8~20세 자녀", "Children aged 8–20")} value={children} onChange={setChildren} />
+          </div>
+        </div>
+
+        <aside className="yet-result" aria-live="polite" aria-atomic="true">
+          {value ? (
+            <>
+              <p className="yet-result__label">{t(locale, "월 실수령액", "Monthly take-home")}</p>
+              <p className="yet-result__amount yet-result__amount--brand">{formatWon(value.netMonthly, locale)}</p>
+              <p className="yet-result__note">{t(locale, `연 ${formatWon(value.netAnnual, locale)} · 시급 환산 ${formatWon(Math.round(value.grossMonthly / 209), locale)}(세전, 209시간)`, `${formatWon(value.netAnnual, locale)} per year`)}</p>
+              <dl className="yet-steps">
+                {row(t(locale, "월 세전 급여", "Gross monthly pay"), value.grossMonthly)}
+                {row(t(locale, "국민연금 4.75%", "National pension 4.75%"), value.insurance.pension, "minus")}
+                {row(t(locale, "건강보험 3.595%", "Health insurance 3.595%"), value.insurance.health, "minus")}
+                {row(t(locale, "장기요양보험", "Long-term care"), value.insurance.longTermCare, "minus")}
+                {row(t(locale, "고용보험 0.9%", "Employment insurance 0.9%"), value.insurance.employment, "minus")}
+                {row(t(locale, "근로소득세", "Income tax"), value.incomeTax, "minus")}
+                {row(t(locale, "지방소득세", "Local income tax"), value.localTax, "minus")}
+                {row(t(locale, "공제 합계", "Total deductions"), value.totalDeduction, "total")}
+              </dl>
+              {(() => {
+                const household = Math.min(MAX_MEDIAN_HOUSEHOLD, Math.max(1, Number(family) || 1));
+                const share = medianIncomeShare(value.grossMonthly, household, 2026);
+                return (
+                  <p className="median-inline">
+                    <span>{t(locale, `${household}인 가구 기준 중위소득(2026) 대비`, `vs ${household}-person median income (2026)`)}</span>
+                    <strong>{share.toFixed(1)}%</strong>
+                    <small>{medianBandLabel(share, isKo(locale))}</small>
+                    <a href={`/${isKo(locale) ? "ko" : "en"}/median-income`}>{t(locale, "중위소득표", "Tables")}</a>
+                  </p>
+                );
+              })()}
+              {isKo(locale) && isSalaryTableAmount(tableAmount) ? (
+                <a className="tool-result-link" href={`/ko/salary/${tableAmount}`}>{`연봉 ${formatManwon(tableAmount)} 실수령액 표 보기`}</a>
+              ) : null}
+              <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={() => { setBasis("annual"); setAmount("40,000,000"); setNonTaxable("200,000"); setFamily("1"); setChildren("0"); }} /></Actions>
+            </>
+          ) : (
+            <p className="yet-result__empty" role="status">{calculation.error}</p>
+          )}
+        </aside>
       </div>
-      <ErrorMessage>{calculation.error}</ErrorMessage>
-      <ResultPanel label={t(locale, "월 예상 수령액", "Estimated monthly take-home")} primary={calculation.value ? formatWon(calculation.value.takeHome, locale) : "-"}>
-        {calculation.value ? <div className="tool-stat-grid">
-          <span><b>{formatWon(calculation.value.annual, locale)}</b>{t(locale, "세전 연봉", "gross annual")}</span>
-          <span><b>{formatWon(calculation.value.monthly, locale)}</b>{t(locale, "세전 월급", "gross monthly")}</span>
-          <span><b>{formatWon(calculation.value.hourly, locale)}</b>{t(locale, "209시간 기준 시급", "hourly at 209 hours")}</span>
-          <span><b>{formatWon(calculation.value.estimatedDeduction, locale)}</b>{t(locale, "사용자 설정 월 공제액", "custom monthly deduction")}</span>
-        </div> : null}
-      </ResultPanel>
-      <p className="tool-disclaimer">{t(locale, "실제 세금과 4대보험을 계산하지 않는 단순 추정치입니다. 급여명세서와 공식 계산 결과를 확인하세요.", "This is a simple estimate, not an exact tax or social-insurance calculation. Check your payslip and official results.")}</p>
-      <Actions><CopyButton value={summary} locale={locale} /><ResetButton locale={locale} onClick={() => { setBasis("annual"); setAmount("42,000,000"); setNonTaxable("200,000"); setDeductionRate("12"); }} /></Actions>
+      <p className="tool-disclaimer">{t(locale, "2026년 근로자 4대보험 요율과 간이세액표(2026년 3월 시행) 산식으로 계산한 추정치입니다(2026-11-13 검토). 소득세는 1~2인 가구 기준 실제 표와 2% 이내로 맞고, 3인 이상은 월 1만 원 안팎 차이가 날 수 있습니다. 원천징수 비율 80%·120% 선택, 상여금, 회사별 수당은 반영하지 않았습니다.", "Estimate using 2026 employee insurance rates and the March 2026 withholding table formula (reviewed 2026-11-13). Income tax is within about 2% of the official table for one- or two-person households and may differ by about KRW 10,000 a month for larger households. Withholding-rate elections, bonuses, and employer-specific allowances are not included.")}</p>
     </ToolFrame>
   );
 }

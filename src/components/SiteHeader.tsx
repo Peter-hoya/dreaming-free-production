@@ -15,11 +15,11 @@ export function SiteHeader({ locale, showLanguageSwitcher = true }: { locale: Lo
         </Link>
 
         <nav className="desktop-nav" aria-label={locale === "ko" ? "주요 메뉴" : "Primary navigation"}>
+          <Link href={`/${locale}/salary`}>{copy.navSalary}</Link>
+          <Link href={`/${locale}/tools/year-end-tax-refund`}>{copy.navYearEnd}</Link>
+          <Link href={`/${locale}/median-income`}>{copy.navMedian}</Link>
           <Link href={`/${locale}/tools`}>{copy.navTools}</Link>
-          <Link href={`/${locale}#games`}>{copy.navGames}</Link>
           <Link href={guideHref} lang={locale === "ko" ? "ko" : undefined}>{copy.navGuides}</Link>
-          <Link href={`/${locale}/editorial`}>{copy.navGuide}</Link>
-          <Link href={`/${locale}/about`}>{copy.about}</Link>
         </nav>
 
         <div className="header-actions">

@@ -152,16 +152,16 @@ export const toolSearchMetadata = {
   },
   "salary-converter": {
     ko: {
-      heading: "연봉 계산기",
-      title: "연봉 계산기 - 월급·시급·예상 수령액 변환",
-      description: "연봉, 월급 또는 시급을 입력해 세전 금액을 서로 변환하고 비과세액과 사용자 공제율을 반영한 예상 수령액을 확인합니다.",
-      queries: ["연봉 계산기", "월급 계산기", "시급 계산기", "연봉 실수령액 계산기"],
+      heading: "연봉 실수령액 계산기",
+      title: "연봉 실수령액 계산기 2026 - 월급 세후 금액·4대보험·소득세",
+      description: "연봉이나 월급을 넣으면 2026년 국민연금 4.75%, 건강보험, 고용보험과 간이세액표 소득세를 빼고 월 실수령액을 계산합니다. 부양가족 수도 반영합니다.",
+      queries: ["연봉 실수령액 계산기", "연봉 계산기", "월급 실수령액 계산기", "세후 월급 계산"],
     },
     en: {
-      heading: "Korea Salary Calculator",
-      title: "Korea Salary Calculator - Annual, Monthly & Hourly Pay",
-      description: "Convert Korean annual, monthly, and hourly pay and estimate take-home pay using editable non-taxable income and deduction assumptions.",
-      queries: ["Korea salary calculator", "Korea monthly salary calculator", "annual to monthly salary Korea", "Korea hourly pay calculator"],
+      heading: "Korea Salary Take-Home Calculator",
+      title: "Korea Salary Take-Home Calculator 2026 - Net Monthly Pay",
+      description: "Calculate 2026 Korean take-home pay after national pension, health, employment insurance, and withholding income tax from an annual or monthly salary.",
+      queries: ["Korea salary take-home calculator", "Korea net salary calculator", "Korean salary after tax", "Korea monthly take-home pay"],
     },
   },
   "severance-pay": {

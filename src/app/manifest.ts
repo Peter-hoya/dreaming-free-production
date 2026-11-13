@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Free online calculators and everyday browser tools",
     start_url: "/",
     display: "standalone",
-    background_color: "#f3f4ef",
-    theme_color: "#b84a30",
+    background_color: "#fcf6f3",
+    theme_color: "#7c0e44",
     lang: "mul",
     icons: [
       {

@@ -3,6 +3,7 @@ import { games, locales, tools } from "@/data/site";
 import { infoPageOrder } from "@/data/info";
 import guideIndex from "@/data/guideIndex.json";
 import { guidePath } from "@/lib/guideShared";
+import { SALARY_TABLE_AMOUNTS } from "@/lib/payroll2026";
 import { absoluteUrl } from "@/lib/seo";
 
 export const revalidate = 86400;
@@ -36,6 +37,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pages.push(localizedEntry(locale, ""));
     pages.push(localizedEntry(locale, "tools"));
     for (const tool of tools) pages.push(localizedEntry(locale, `tools/${tool.slug}`));
+    pages.push(localizedEntry(locale, "salary"));
+    pages.push(localizedEntry(locale, "median-income"));
+    for (const amount of SALARY_TABLE_AMOUNTS) pages.push(localizedEntry(locale, `salary/${amount}`));
     for (const game of games) pages.push(localizedEntry(locale, `games/${game.slug}`));
     for (const info of infoPageOrder) pages.push(localizedEntry(locale, info));
   }

@@ -19,6 +19,7 @@
     "submit:indexnow": "node scripts/submit_indexnow.mjs"
   },
   "dependencies": {
+    "@fontsource/noto-serif-kr": "5.2.9",
     "@phosphor-icons/react": "^2.1.10",
     "korean-lunar-calendar": "^0.4.0",
     "lossless-json": "^4.3.0",

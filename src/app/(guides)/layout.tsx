@@ -15,6 +15,7 @@ import {
   siteVerification,
 } from "@/lib/seo";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import "@fontsource/noto-serif-kr/700.css";
 import "../globals.css";
 import "./guides.css";
 
@@ -29,8 +30,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f6f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#151916" },
+    { media: "(prefers-color-scheme: light)", color: "#fcf6f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1216" },
   ],
 };
 
