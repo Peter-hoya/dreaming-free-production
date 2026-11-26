@@ -291,7 +291,7 @@ function PdfToolkit({ locale }: LocaleProps) {
 
       let saved: Uint8Array;
       let outputPages = 0;
-      let filename = "moatools-merged.pdf";
+      let filename = "nuvio-merged.pdf";
 
       if (mode === "merge") {
         const destination = await PDFDocument.create();
@@ -334,7 +334,7 @@ function PdfToolkit({ locale }: LocaleProps) {
         const copied = await destination.copyPages(source, indices);
         copied.forEach((page) => destination.addPage(page));
         outputPages = copied.length;
-        filename = `moatools-pages-${parsedRange.start}-${parsedRange.end}.pdf`;
+        filename = `nuvio-pages-${parsedRange.start}-${parsedRange.end}.pdf`;
         saved = await destination.save({ useObjectStreams: true });
       }
 
@@ -1214,7 +1214,7 @@ function JsonFormatter({ locale }: LocaleProps) {
             setMessage("");
           }}
           spellCheck={false}
-          placeholder={'{"name":"MoaTools","ready":true}'}
+          placeholder={'{"name":"Nuvio","ready":true}'}
         />
       </Field>
       <div className="tool-grid tool-grid--2">
@@ -1263,7 +1263,7 @@ function JsonFormatter({ locale }: LocaleProps) {
           className="tool-button tool-button--secondary"
           type="button"
           disabled={!output}
-          onClick={() => downloadBlob(new Blob([output], { type: "application/json;charset=utf-8" }), "moatools-formatted.json")}
+          onClick={() => downloadBlob(new Blob([output], { type: "application/json;charset=utf-8" }), "nuvio-formatted.json")}
         >
           {t(locale, "JSON 다운로드", "Download JSON")}
         </button>
@@ -1487,7 +1487,7 @@ function UuidGenerator({ locale }: LocaleProps) {
           className="tool-button tool-button--secondary"
           type="button"
           disabled={!output}
-          onClick={() => downloadBlob(new Blob([output], { type: "text/plain;charset=utf-8" }), "moatools-uuids.txt")}
+          onClick={() => downloadBlob(new Blob([output], { type: "text/plain;charset=utf-8" }), "nuvio-uuids.txt")}
         >
           {t(locale, "텍스트 파일 다운로드", "Download text file")}
         </button>

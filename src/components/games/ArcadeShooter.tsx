@@ -106,7 +106,7 @@ const PLAYER_HALF_WIDTH = 27;
 const PLAYER_HALF_HEIGHT = 19;
 const BULLET_SPEED = 810;
 const PLAYER_SPEED = 470;
-const HIGH_SCORE_KEY = "moatools:arcade-shooter:high-score";
+const HIGH_SCORE_KEY = "nuvio:arcade-shooter:high-score";
 
 const LIGHT_PALETTE: Palette = {
   background: "#f8f3ed",

@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   return {
-    title: locale === "ko" ? "생활 가이드 | 모아툴" : "Korean Guides | MoaTools",
+    title: locale === "ko" ? "생활 가이드 | Nuvio" : "Korean Guides | Nuvio",
     description: locale === "ko"
-      ? "모아툴의 한국어 생활 가이드 아카이브로 이동합니다."
-      : "Browse MoaTools' Korean-language archive while keeping the English site navigation.",
+      ? "Nuvio의 한국어 생활 가이드 아카이브로 이동합니다."
+      : "Browse Nuvio' Korean-language archive while keeping the English site navigation.",
     alternates: { canonical: absoluteUrl("/entry") },
     robots: { index: false, follow: true },
   };

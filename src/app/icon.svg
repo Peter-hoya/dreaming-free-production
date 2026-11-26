@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#7c0e44"/>
-  <path d="M15 44V20h7.4l9.6 12.1L41.6 20H49v24h-7.5V31.4L32 43 22.5 31.4V44H15Z" fill="#fcf6f3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="nuvio-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#941955"/>
+      <stop offset="100%" stop-color="#680a38"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#nuvio-bg)"/>
+  <path d="M18 46V18h7.4l13.2 17.6V18H46v28h-7.2L25.4 28.2V46H18Z" fill="#fcf6f3"/>
+  <circle cx="46" cy="18" r="3.4" fill="#f2dace"/>
 </svg>

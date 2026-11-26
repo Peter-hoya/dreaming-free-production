@@ -55,8 +55,8 @@ interface MemoryBest {
 
 const BOARD_SIZE = 4;
 const BOARD_CELLS = BOARD_SIZE * BOARD_SIZE;
-const HIGH_SCORE_KEY = "moatools:merge-2048:high-score";
-const MEMORY_BEST_KEY = "moatools:memory-match:best";
+const HIGH_SCORE_KEY = "nuvio:merge-2048:high-score";
+const MEMORY_BEST_KEY = "nuvio:memory-match:best";
 const MEMORY_SYMBOLS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 
 const copy = {

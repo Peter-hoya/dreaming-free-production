@@ -35,6 +35,16 @@ function won(value: number, locale: Locale) {
   return locale === "ko" ? `${Math.round(value).toLocaleString("ko-KR")}원` : `KRW ${Math.round(value).toLocaleString("en-US")}`;
 }
 
+/** 실제 검색어("연봉 4000 실수령액", "연봉 1억 실수령액") 매칭용 무콤마 표기 */
+function compactKoreanSalary(amount: number) {
+  if (amount >= 10_000) {
+    const eok = Math.floor(amount / 10_000);
+    const rest = amount % 10_000;
+    return rest ? `${eok}억 ${rest}` : `${eok}억`;
+  }
+  return String(amount);
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: rawLocale, amount: rawAmount } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
@@ -42,17 +52,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!amount) return {};
   const result = salaryResult(amount);
   const label = salaryLabel(amount, locale);
+  const compact = compactKoreanSalary(amount);
   return pageMetadata({
     locale,
     path: `salary/${amount}`,
     title: locale === "ko"
-      ? `연봉 ${label} 실수령액 2026 - 월 ${roundManwon(result.netMonthly)}`
+      ? `연봉 ${compact} 실수령액 2026 (${label} 세후 월 ${roundManwon(result.netMonthly)})`
       : `${label} Salary in Korea: Take-Home Pay 2026`,
     description: locale === "ko"
-      ? `2026년 연봉 ${label}의 월 실수령액은 약 ${won(result.netMonthly, locale)}입니다. 국민연금·건강보험·고용보험·소득세 공제 내역과 부양가족별 실수령액, 비슷한 연봉과의 차이를 표로 확인하세요.`
+      ? `2026년 연봉 ${label}(연봉 ${compact})의 세후 월 실수령액은 약 ${won(result.netMonthly, locale)}입니다. 국민연금·건강보험·고용보험·소득세 공제 내역과 부양가족별 실수령액, 기준 중위소득 비율을 표로 확인하세요.`
       : `A ${label} salary in Korea takes home about ${won(result.netMonthly, locale)} a month in 2026. See the pension, health, employment insurance, and income tax breakdown.`,
     keywords: locale === "ko"
-      ? [`연봉 ${label} 실수령액`, `연봉 ${amount} 실수령액`, `연봉 ${label} 월급`, "연봉 실수령액 표"]
+      ? [`연봉 ${compact} 실수령액`, `연봉 ${label} 실수령액`, `연봉 ${compact} 월급`, `연봉 ${label} 월급`, "2026 연봉 실수령액 표"]
       : [`${label} salary Korea`, "Korea take-home pay", "Korean net salary"],
   });
 }
@@ -66,6 +77,7 @@ export default async function SalaryAmountPage({ params }: Props) {
   const copy = siteCopy[locale];
   const ko = locale === "ko";
   const label = salaryLabel(amount, locale);
+  const compact = compactKoreanSalary(amount);
   const result = salaryResult(amount);
   const raise = isSalaryTableAmount(amount + 100) ? salaryResult(amount + 100) : null;
   const raiseGain = raise ? raise.netMonthly - result.netMonthly : 0;
@@ -150,12 +162,18 @@ export default async function SalaryAmountPage({ params }: Props) {
           </p>
           <p className="salary-answer__body">
             {ko
-              ? `세전 월급 ${won(result.grossMonthly, locale)}에서 4대보험과 세금 ${won(result.totalDeduction, locale)}(${(deductionShare * 100).toFixed(1)}%)이 빠집니다. 1년이면 ${won(result.netAnnual, locale)}을 받습니다.`
+              ? `2026년 연봉 ${label}(연봉 ${compact})은 세전 월급 ${won(result.grossMonthly, locale)}에서 4대보험과 세금 ${won(result.totalDeduction, locale)}(${(deductionShare * 100).toFixed(1)}%)이 빠져, 1년이면 세후 약 ${won(result.netAnnual, locale)}을 받습니다.`
               : `${won(result.totalDeduction, locale)} (${(deductionShare * 100).toFixed(1)}%) comes off a gross ${won(result.grossMonthly, locale)} each month, or ${won(result.netAnnual, locale)} a year.`}
           </p>
-          <Link className="salary-answer__link" href={`/${locale}/tools/salary-converter`}>
-            {ko ? "내 조건(부양가족·비과세)으로 다시 계산하기" : "Recalculate with your own details"}
-          </Link>
+          <p className="salary-note" style={{ marginTop: "0.75rem" }}>
+            <Link href={`/${locale}/tools/salary-converter`}>
+              {ko ? "내 조건(부양가족·비과세)으로 다시 계산하기" : "Recalculate with your own details"}
+            </Link>
+            {" · "}
+            <Link href={`/${locale}/tools/year-end-tax-refund`}>
+              {ko ? "2026 연말정산 환급액 미리 계산하기" : "Estimate 2026 year-end tax refund"}
+            </Link>
+          </p>
         </section>
 
         <section className="salary-section">

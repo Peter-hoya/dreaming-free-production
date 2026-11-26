@@ -41,17 +41,17 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: "MoaTools",
+  applicationName: "Nuvio",
   authors: [
     {
       name:
         reviewerName ||
         operatorName ||
-        "MoaTools Editorial Team",
+        "Nuvio Editorial Team",
     },
   ],
-  creator: "MoaTools",
-  publisher: "MoaTools",
+  creator: "Nuvio",
+  publisher: "Nuvio",
   formatDetection: {
     address: false,
     email: false,
@@ -110,15 +110,14 @@ export default async function LocaleLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": absoluteUrl("/ko#organization"),
-    name: "MoaTools",
-    alternateName: "모아툴",
+    name: "Nuvio",
     legalName: operatorName || undefined,
-    url: absoluteUrl("/ko"),
+    url: absoluteUrl(`/${locale}`),
     logo: absoluteUrl("/icon.svg"),
     description:
       locale === "ko"
         ? "무료 온라인 계산기와 생활 도구"
-        : "Free online calculators and everyday tools",
+        : "Fast, private online calculators and everyday browser tools",
     ...(contactEmail
       ? {
           contactPoint: {
@@ -141,7 +140,7 @@ export default async function LocaleLayout({
         <link
           rel="alternate"
           type="application/rss+xml"
-          title="MoaTools 생활 가이드 RSS"
+          title="Nuvio 생활 가이드 RSS"
           href={absoluteUrl("/rss")}
         />
       </head>

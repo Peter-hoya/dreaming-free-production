@@ -1,4 +1,4 @@
-# MoaTools design system
+# Nuvio design system
 
 Audience: Korean office workers and working mothers in their 20s–40s checking pay, tax, and family benefits, mostly on phones. The site must feel warm and personal without losing the trust a money calculator needs.
 

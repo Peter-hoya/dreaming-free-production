@@ -21,13 +21,13 @@ export const infoPageOrder: InfoSlug[] = ["about", "editorial", "privacy", "term
 export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
   ko: {
     about: {
-      title: "모아툴 소개",
+      title: "Nuvio 소개",
       intro: "복잡한 일상의 계산을 더 빠르고 이해하기 쉽게 만드는 작은 도구 모음입니다.",
       sections: [
         {
           heading: "왜 만들었나요",
           paragraphs: [
-            "간단한 계산 하나를 위해 회원가입을 하거나 광고 사이에서 입력창을 찾아야 하는 경험을 줄이고 싶었습니다. 모아툴은 질문을 입력하면 답과 기준을 함께 보여주는 것을 목표로 합니다.",
+            "간단한 계산 하나를 위해 회원가입을 하거나 광고 사이에서 입력창을 찾아야 하는 경험을 줄이고 싶었습니다. Nuvio은 질문을 입력하면 답과 기준을 함께 보여주는 것을 목표로 합니다.",
             "한국어 사용자에게 익숙한 표현과 국제적으로 통용되는 단위를 함께 다루며, 한국어와 영어를 각각 독립된 페이지로 제공합니다.",
           ],
         },
@@ -47,7 +47,7 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
         },
         {
           heading: "중요한 안내",
-          paragraphs: ["모아툴의 결과는 일반적인 정보와 계획을 돕기 위한 참고값입니다. 금융, 의료, 법률, 세무처럼 결과의 영향이 큰 결정은 공식 기관의 자료와 자격을 갖춘 전문가의 조언을 함께 확인하세요."],
+          paragraphs: ["Nuvio의 결과는 일반적인 정보와 계획을 돕기 위한 참고값입니다. 금융, 의료, 법률, 세무처럼 결과의 영향이 큰 결정은 공식 기관의 자료와 자격을 갖춘 전문가의 조언을 함께 확인하세요."],
         },
       ],
     },
@@ -88,11 +88,11 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
     },
     privacy: {
       title: "개인정보처리방침",
-      intro: "모아툴은 필요한 정보만 처리하고, 브라우저 안에서 끝낼 수 있는 작업은 서버로 보내지 않습니다.",
+      intro: "Nuvio은 필요한 정보만 처리하고, 브라우저 안에서 끝낼 수 있는 작업은 서버로 보내지 않습니다.",
       sections: [
         {
           heading: "브라우저 안에서 처리되는 정보",
-          paragraphs: ["도구에 입력한 숫자, 날짜, 텍스트, JSON, 선택지와 타자 연습 내용, 생성한 비밀번호와 QR 코드, 선택한 PDF·이미지 파일은 현재 브라우저에서 처리됩니다. 기본 구현에서는 이 정보를 모아툴 서버로 전송하거나 저장하지 않습니다."],
+          paragraphs: ["도구에 입력한 숫자, 날짜, 텍스트, JSON, 선택지와 타자 연습 내용, 생성한 비밀번호와 QR 코드, 선택한 PDF·이미지 파일은 현재 브라우저에서 처리됩니다. 기본 구현에서는 이 정보를 Nuvio 서버로 전송하거나 저장하지 않습니다."],
         },
         {
           heading: "기기에 저장되는 정보",
@@ -109,22 +109,22 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
         },
         {
           heading: "외부 링크",
-          paragraphs: ["모아툴에서 연결한 외부 사이트에는 해당 운영자의 개인정보처리방침이 적용됩니다. 링크된 사이트의 내용이나 데이터 처리 방식은 모아툴이 통제하지 않습니다."],
+          paragraphs: ["Nuvio에서 연결한 외부 사이트에는 해당 운영자의 개인정보처리방침이 적용됩니다. 링크된 사이트의 내용이나 데이터 처리 방식은 Nuvio이 통제하지 않습니다."],
         },
         {
           heading: "문의와 권리",
-          paragraphs: ["개인정보 관련 질문, 열람 또는 삭제 요청은 문의 이메일로 보내주세요. 모아툴이 직접 보관한 정보가 없는 경우 브라우저의 사이트 데이터 삭제 방법을 안내할 수 있습니다."],
+          paragraphs: ["개인정보 관련 질문, 열람 또는 삭제 요청은 문의 이메일로 보내주세요. Nuvio이 직접 보관한 정보가 없는 경우 브라우저의 사이트 데이터 삭제 방법을 안내할 수 있습니다."],
           contactLink: true,
         },
       ],
     },
     terms: {
       title: "이용약관",
-      intro: "모아툴을 사용하면 아래 조건에 동의한 것으로 봅니다. 중요한 결정에는 공식 자료를 함께 확인하세요.",
+      intro: "Nuvio을 사용하면 아래 조건에 동의한 것으로 봅니다. 중요한 결정에는 공식 자료를 함께 확인하세요.",
       sections: [
         {
           heading: "서비스의 목적",
-          paragraphs: ["모아툴은 일상적인 계산, 변환, 작성과 오락을 돕는 정보 서비스입니다. 로그인 없이 제공되며 일부 기능은 브라우저 지원 여부에 따라 달라질 수 있습니다."],
+          paragraphs: ["Nuvio은 일상적인 계산, 변환, 작성과 오락을 돕는 정보 서비스입니다. 로그인 없이 제공되며 일부 기능은 브라우저 지원 여부에 따라 달라질 수 있습니다."],
         },
         {
           heading: "결과의 한계",
@@ -142,7 +142,7 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
             "서비스를 방해하거나 과도한 자동 요청을 보내는 행위",
             "보안 기능을 우회하거나 다른 사용자의 권리를 침해하는 행위",
             "불법 콘텐츠를 생성, 배포 또는 은폐하는 데 도구를 사용하는 행위",
-            "모아툴의 콘텐츠를 검색 조작용 대량 페이지에 그대로 복제하는 행위",
+            "Nuvio의 콘텐츠를 검색 조작용 대량 페이지에 그대로 복제하는 행위",
           ],
         },
         {
@@ -151,7 +151,7 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
         },
         {
           heading: "책임 범위",
-          paragraphs: ["관련 법이 허용하는 범위에서 모아툴은 서비스 사용 또는 사용 불가로 생긴 간접 손해나 결과에 책임을 지지 않습니다. 소비자에게 법으로 보장된 권리는 이 약관으로 제한되지 않습니다."],
+          paragraphs: ["관련 법이 허용하는 범위에서 Nuvio은 서비스 사용 또는 사용 불가로 생긴 간접 손해나 결과에 책임을 지지 않습니다. 소비자에게 법으로 보장된 권리는 이 약관으로 제한되지 않습니다."],
         },
       ],
     },
@@ -182,13 +182,13 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
   },
   en: {
     about: {
-      title: "About MoaTools",
+      title: "About Nuvio",
       intro: "A focused collection of small tools that make everyday calculations faster and easier to understand.",
       sections: [
         {
           heading: "Why we built it",
           paragraphs: [
-            "A simple calculation should not require an account or a hunt for an input hidden between ads. MoaTools aims to show the answer together with the standard or assumption behind it.",
+            "A simple calculation should not require an account or a hunt for an input hidden between ads. Nuvio aims to show the answer together with the standard or assumption behind it.",
             "We support familiar Korean contexts and internationally used units, with separate Korean and English pages for clear reading and sharing.",
           ],
         },
@@ -208,7 +208,7 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
         },
         {
           heading: "Important note",
-          paragraphs: ["MoaTools results are general references for planning and everyday use. For financial, medical, legal, or tax decisions, also consult an official source and a qualified professional."],
+          paragraphs: ["Nuvio results are general references for planning and everyday use. For financial, medical, legal, or tax decisions, also consult an official source and a qualified professional."],
         },
       ],
     },
@@ -249,11 +249,11 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
     },
     privacy: {
       title: "Privacy Policy",
-      intro: "MoaTools processes only what is needed, and keeps work in your browser whenever possible.",
+      intro: "Nuvio processes only what is needed, and keeps work in your browser whenever possible.",
       sections: [
         {
           heading: "Data processed in your browser",
-          paragraphs: ["Numbers, dates, text, JSON, choice lists, typing-practice input, generated passwords and QR contents, and selected PDF or image files are processed in the current browser. The default implementation does not send or store these inputs on a MoaTools server."],
+          paragraphs: ["Numbers, dates, text, JSON, choice lists, typing-practice input, generated passwords and QR contents, and selected PDF or image files are processed in the current browser. The default implementation does not send or store these inputs on a Nuvio server."],
         },
         {
           heading: "Data stored on your device",
@@ -270,22 +270,22 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
         },
         {
           heading: "External links",
-          paragraphs: ["External sites linked from MoaTools apply their own privacy policies. We do not control their content or data practices."],
+          paragraphs: ["External sites linked from Nuvio apply their own privacy policies. We do not control their content or data practices."],
         },
         {
           heading: "Questions and rights",
-          paragraphs: ["Send privacy questions, access requests, or deletion requests to the contact email. When no information is stored by MoaTools, we can explain how to remove local browser data."],
+          paragraphs: ["Send privacy questions, access requests, or deletion requests to the contact email. When no information is stored by Nuvio, we can explain how to remove local browser data."],
           contactLink: true,
         },
       ],
     },
     terms: {
       title: "Terms of Use",
-      intro: "By using MoaTools, you agree to these terms. Confirm important decisions with an official source.",
+      intro: "By using Nuvio, you agree to these terms. Confirm important decisions with an official source.",
       sections: [
         {
           heading: "Purpose of the service",
-          paragraphs: ["MoaTools provides general information tools for everyday calculations, conversions, writing, and entertainment. Core pages are available without an account, and some functions depend on browser support."],
+          paragraphs: ["Nuvio provides general information tools for everyday calculations, conversions, writing, and entertainment. Core pages are available without an account, and some functions depend on browser support."],
         },
         {
           heading: "Limits of results",
@@ -303,7 +303,7 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
             "Disrupting the service or sending excessive automated requests",
             "Bypassing security features or violating another person's rights",
             "Using a tool to create, distribute, or conceal illegal material",
-            "Copying MoaTools content into mass pages intended to manipulate search",
+            "Copying Nuvio content into mass pages intended to manipulate search",
           ],
         },
         {
@@ -312,7 +312,7 @@ export const infoPages: Record<Locale, Record<InfoSlug, InfoPage>> = {
         },
         {
           heading: "Liability",
-          paragraphs: ["To the extent allowed by applicable law, MoaTools is not liable for indirect loss caused by use of or inability to use the service. These terms do not limit consumer rights that cannot be waived by law."],
+          paragraphs: ["To the extent allowed by applicable law, Nuvio is not liable for indirect loss caused by use of or inability to use the service. These terms do not limit consumer rights that cannot be waived by law."],
         },
       ],
     },

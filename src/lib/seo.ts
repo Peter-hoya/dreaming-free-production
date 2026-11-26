@@ -86,7 +86,7 @@ export function pageMetadata({
   path?: string;
   keywords?: string[];
 }): Metadata {
-  const fullTitle = `${title} | ${locale === "ko" ? "모아툴" : "MoaTools"}`;
+  const fullTitle = `${title} | Nuvio`;
   const canonical = absoluteUrl(`/${locale}${path ? `/${path.replace(/^\//, "")}` : ""}`);
   const socialImage = absoluteUrl(`/${locale}/opengraph-image`);
   return {
@@ -98,10 +98,10 @@ export function pageMetadata({
       type: "website",
       locale: locale === "ko" ? "ko_KR" : "en_US",
       url: canonical,
-      siteName: "MoaTools",
+      siteName: "Nuvio",
       title: fullTitle,
       description,
-      images: [{ url: socialImage, width: 1200, height: 630, alt: locale === "ko" ? "모아툴 온라인 도구" : "MoaTools online utilities" }],
+      images: [{ url: socialImage, width: 1200, height: 630, alt: locale === "ko" ? "Nuvio 온라인 계산기와 도구" : "Nuvio online calculators and tools" }],
     },
     twitter: {
       card: "summary_large_image",

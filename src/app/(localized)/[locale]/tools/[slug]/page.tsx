@@ -6,10 +6,18 @@ import { AdSlot } from "@/components/AdSlot";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolIcon } from "@/components/ToolIcon";
+import { GlobalToolWidget } from "@/components/tools/GlobalToolWidgets";
+import { KoreanToolWidget } from "@/components/tools/KoreanToolWidgets";
+import { ToolReferenceTables } from "@/components/tools/ToolReferenceTables";
 import { ToolWidget } from "@/components/tools/ToolWidgets";
+import { globalTools } from "@/data/globalTools";
+import { koreanTools } from "@/data/koreanTools";
 import { getTool, isLocale, siteCopy, tools, type Locale } from "@/data/site";
 import { getToolSearchMetadata } from "@/data/toolSeo";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+
+const koreanToolSlugSet = new Set(koreanTools.map((item) => item.slug));
+const globalToolSlugSet = new Set(globalTools.map((item) => item.slug));
 
 export function generateStaticParams() {
   return tools.map((tool) => ({ slug: tool.slug }));
@@ -59,7 +67,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
       url: pageUrl,
       inLanguage: locale,
       dateModified: reviewedAt,
-      isPartOf: { "@type": "WebSite", "@id": absoluteUrl("/ko#website"), name: "MoaTools", url: absoluteUrl("/ko") },
+      isPartOf: { "@type": "WebSite", "@id": absoluteUrl("/ko#website"), name: "Nuvio", url: absoluteUrl(`/${locale}`) },
       breadcrumb: { "@id": breadcrumbId },
       mainEntity: { "@id": applicationId },
       citation: tool.sources?.[locale].map((source) => ({
@@ -82,7 +90,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
       browserRequirements: "Requires JavaScript and a modern web browser",
       isAccessibleForFree: true,
       featureList: tool.useCases[locale],
-      provider: { "@type": "Organization", "@id": absoluteUrl("/ko#organization"), name: "MoaTools" },
+      provider: { "@type": "Organization", "@id": absoluteUrl("/ko#organization"), name: "Nuvio" },
       offers: { "@type": "Offer", price: "0", priceCurrency: locale === "ko" ? "KRW" : "USD" },
       potentialAction: { "@type": "UseAction", target: pageUrl },
     },
@@ -118,7 +126,13 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
             <span>{locale === "ko" ? "입력값은 이 기기에서만 계산됩니다" : "Inputs stay on this device"}</span>
           </p>
         </header>
-        <ToolWidget slug={tool.slug} locale={locale} />
+        {koreanToolSlugSet.has(tool.slug) ? (
+          <KoreanToolWidget slug={tool.slug} locale={locale} />
+        ) : globalToolSlugSet.has(tool.slug) ? (
+          <GlobalToolWidget slug={tool.slug} locale={locale} />
+        ) : (
+          <ToolWidget slug={tool.slug} locale={locale} />
+        )}
       </section>
 
       <AdSlot label={locale === "ko" ? "광고" : "Advertisement"} />
@@ -128,6 +142,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
           <h2>{locale === "ko" ? "계산 기준" : "Method and assumptions"}</h2>
           <p>{tool.description[locale]}</p>
         </section>
+        <ToolReferenceTables slug={tool.slug} locale={locale} />
         <section>
           <h2>{copy.toolGuide}</h2>
           <ol className="tool-doc__steps">

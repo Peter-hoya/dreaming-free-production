@@ -34,7 +34,7 @@ function canonicalHref(html) {
   return tag.match(/href=["']([^"']+)["']/i)?.[1] || "";
 }
 
-async function request(pathname, { search = "", userAgent = "MoaToolsLegacyVerifier/2.0", forwardedHost } = {}) {
+async function request(pathname, { search = "", userAgent = "NuvioLegacyVerifier/2.0", forwardedHost } = {}) {
   return fetch(`${origin}${encodedPath(pathname)}${search}`, {
     redirect: "manual",
     signal: AbortSignal.timeout(15_000),

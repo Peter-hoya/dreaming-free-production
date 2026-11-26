@@ -2040,7 +2040,7 @@ function QrGenerator({ locale }: { locale: string }) {
     if (!dataUrl) return;
     const anchor = document.createElement("a");
     anchor.href = dataUrl;
-    anchor.download = "moatools-qr-code.png";
+    anchor.download = "nuvio-qr-code.png";
     anchor.click();
   }
 

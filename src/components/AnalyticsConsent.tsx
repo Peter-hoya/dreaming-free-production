@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/data/site";
 
-const CONSENT_KEY = "moatools:analytics-consent";
-const CONSENT_EVENT = "moatools:analytics-consent-updated";
+const CONSENT_KEY = "nuvio:analytics-consent";
+const CONSENT_EVENT = "nuvio:analytics-consent-updated";
 type ConsentChoice = "granted" | "denied" | null;
 
 export function AnalyticsConsent({ locale }: { locale: Locale }) {

@@ -49,8 +49,17 @@ function encodePath(pathname) {
     .join("/");
 }
 
+const hostNormalizationLines = [
+  "http://dreaming-free.com/ https://dreaming-free.com/ko 301!",
+  "http://www.dreaming-free.com/ https://dreaming-free.com/ko 301!",
+  "https://www.dreaming-free.com/ https://dreaming-free.com/ko 301!",
+  "http://www.dreaming-free.com/* https://dreaming-free.com/:splat 301!",
+  "https://www.dreaming-free.com/* https://dreaming-free.com/:splat 301!",
+];
+
 const lines = [
   "# Generated from legacyGuides.json, siteRedirects.json and guideIndex.json. Run npm run prebuild after editing migration data.",
+  ...hostNormalizationLines,
   ...[...redirects.entries()].map(([source, destination]) =>
     `${encodePath(source)} ${encodePath(destination)} 308!`),
   "",

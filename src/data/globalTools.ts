@@ -5,6 +5,7 @@ export const globalTools: ToolDefinition[] = [
     slug: "pdf-toolkit",
     icon: "pdf",
     category: "digital",
+    reviewedAt: "2026-11-27",
     title: { ko: "PDF 합치기와 페이지 추출", en: "PDF Merge and Page Extractor" },
     short: {
       ko: "여러 PDF를 하나로 합치거나 필요한 페이지 범위만 새 파일로 저장합니다.",
@@ -77,6 +78,7 @@ export const globalTools: ToolDefinition[] = [
     slug: "bmi-calculator",
     icon: "heartbeat",
     category: "health",
+    reviewedAt: "2026-11-27",
     title: { ko: "성인 BMI 계산기", en: "Adult BMI Calculator" },
     short: {
       ko: "키와 몸무게로 성인 체질량지수와 참고 범위를 확인합니다.",
@@ -153,6 +155,7 @@ export const globalTools: ToolDefinition[] = [
     slug: "time-zone-converter",
     icon: "globe",
     category: "daily",
+    reviewedAt: "2026-11-27",
     title: { ko: "세계 시간대 변환기", en: "World Time Zone Converter" },
     short: {
       ko: "한 지역의 날짜와 시간을 다른 지역 시각으로 변환합니다.",
@@ -373,6 +376,7 @@ export const globalTools: ToolDefinition[] = [
     slug: "json-formatter",
     icon: "brackets",
     category: "digital",
+    reviewedAt: "2026-11-27",
     title: { ko: "JSON 포맷터와 문법 검사", en: "JSON Formatter and Validator" },
     short: {
       ko: "JSON 문법을 확인하고 보기 좋은 형식 또는 한 줄 형식으로 변환합니다.",

@@ -967,6 +967,62 @@
   text-underline-offset: 0.2rem;
 }
 
+.guide-source-card__links {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-tool-bridge {
+  margin-top: 2.5rem;
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.guide-tool-bridge h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 760;
+}
+
+.guide-tool-bridge ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-tool-bridge a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg-soft);
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+
+.guide-tool-bridge a:hover {
+  border-color: var(--accent);
+}
+
+.guide-tool-bridge strong {
+  color: var(--accent);
+  font-size: 0.92rem;
+  font-weight: 740;
+}
+
+.guide-tool-bridge span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .guide-toc-mobile {
   display: none;
 }

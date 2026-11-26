@@ -21,8 +21,8 @@ export interface GameDefinition {
 
 export const siteCopy = {
   ko: {
-    brand: "모아툴",
-    brandLatin: "MoaTools",
+    brand: "Nuvio",
+    brandLatin: "Nuvio",
     navSalary: "연봉 실수령액",
     navYearEnd: "연말정산",
     navMedian: "중위소득",
@@ -51,7 +51,7 @@ export const siteCopy = {
     ],
     faqTitle: "자주 묻는 질문",
     homeFaqs: [
-      ["모아툴은 무료인가요?", "네. 현재 제공되는 모든 도구와 게임은 가입 없이 무료로 사용할 수 있습니다."],
+      ["Nuvio은 무료인가요?", "네. 현재 제공되는 모든 도구와 게임은 가입 없이 무료로 사용할 수 있습니다."],
       ["입력한 정보가 저장되나요?", "대부분의 계산은 브라우저 안에서 처리됩니다. 게임 최고 점수처럼 꼭 필요한 값만 기기에 저장됩니다."],
       ["계산 결과를 공식 문서에 써도 되나요?", "일상적인 참고에는 유용하지만 금융, 의료, 법률 결정은 관련 전문가나 공식 기관의 기준을 함께 확인하세요."],
     ],
@@ -70,8 +70,8 @@ export const siteCopy = {
     updated: "검토일",
   },
   en: {
-    brand: "MoaTools",
-    brandLatin: "MoaTools",
+    brand: "Nuvio",
+    brandLatin: "Nuvio",
     navSalary: "Salary table",
     navYearEnd: "Year-end tax",
     navMedian: "Median income",
@@ -100,7 +100,7 @@ export const siteCopy = {
     ],
     faqTitle: "Frequently asked questions",
     homeFaqs: [
-      ["Is MoaTools free?", "Yes. Every current tool and game is free to use without an account."],
+      ["Is Nuvio free?", "Yes. Every current tool and game is free to use without an account."],
       ["Do you save what I enter?", "Most calculations run only in your browser. Only necessary local values, such as a game high score, are saved on your device."],
       ["Can I use a result in an official document?", "The tools are useful for everyday reference. For financial, medical, or legal decisions, confirm the result with the relevant authority or a qualified professional."],
     ],
@@ -165,6 +165,7 @@ export const coreTools: ToolDefinition[] = [
     slug: "percentage-calculator",
     icon: "percent",
     category: "daily",
+    reviewedAt: "2026-11-27",
     title: { ko: "퍼센트 계산기", en: "Percentage Calculator" },
     short: { ko: "비율, 증감률, 할인 후 가격을 한 번에 계산합니다.", en: "Calculate percentages, change rates, and discounted prices." },
     description: {
@@ -194,6 +195,7 @@ export const coreTools: ToolDefinition[] = [
     slug: "unit-converter",
     icon: "ruler",
     category: "daily",
+    reviewedAt: "2026-11-27",
     title: { ko: "단위 변환기", en: "Unit Converter" },
     short: { ko: "길이, 무게, 온도, 넓이, 부피, 속도, 데이터 단위를 변환합니다.", en: "Convert measurement, speed, and digital storage units instantly." },
     description: {
@@ -246,6 +248,7 @@ export const coreTools: ToolDefinition[] = [
     slug: "image-optimizer",
     icon: "image",
     category: "digital",
+    reviewedAt: "2026-11-27",
     title: { ko: "이미지 용량 줄이기", en: "Image Optimizer" },
     short: { ko: "사진 크기와 품질을 조절하고 JPG, PNG, WebP로 저장합니다.", en: "Resize, compress, and convert images to JPG, PNG, or WebP." },
     description: {
@@ -272,6 +275,7 @@ export const coreTools: ToolDefinition[] = [
     slug: "loan-calculator",
     icon: "bank",
     category: "finance",
+    reviewedAt: "2026-11-27",
     title: { ko: "대출 상환 계산기", en: "Loan Calculator" },
     short: { ko: "원리금균등 방식의 월 상환액과 총이자를 계산합니다.", en: "Estimate monthly payments and total interest for a fixed-rate loan." },
     description: {
@@ -298,6 +302,7 @@ export const coreTools: ToolDefinition[] = [
     slug: "compound-interest",
     icon: "chart",
     category: "finance",
+    reviewedAt: "2026-11-27",
     title: { ko: "복리 계산기", en: "Compound Interest Calculator" },
     short: { ko: "초기금과 정기 적립금의 미래 가치와 이자를 계산합니다.", en: "Project growth from principal, contributions, and compounding." },
     description: {

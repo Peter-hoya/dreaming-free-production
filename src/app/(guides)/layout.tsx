@@ -37,10 +37,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: "MoaTools",
-  authors: [{ name: reviewerName || operatorName || "MoaTools Editorial Team" }],
-  creator: "MoaTools",
-  publisher: "MoaTools",
+  applicationName: "Nuvio",
+  authors: [{ name: reviewerName || operatorName || "Nuvio Editorial Team" }],
+  creator: "Nuvio",
+  publisher: "Nuvio",
   formatDetection: { address: false, email: false, telephone: false },
   robots: isSiteReadyForIndexing
     ? {
@@ -69,8 +69,7 @@ export default function GuideLayout({ children }: { children: ReactNode }) {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": absoluteUrl("/ko#organization"),
-    name: "MoaTools",
-    alternateName: "모아툴",
+    name: "Nuvio",
     legalName: operatorName || undefined,
     url: absoluteUrl("/ko"),
     description: "무료 온라인 도구와 실용적인 생활 가이드를 제공하는 웹사이트",
@@ -82,7 +81,7 @@ export default function GuideLayout({ children }: { children: ReactNode }) {
         <link
           rel="alternate"
           type="application/rss+xml"
-          title="MoaTools 생활 가이드 RSS"
+          title="Nuvio 생활 가이드 RSS"
           href={absoluteUrl("/rss")}
         />
       </head>

@@ -3,8 +3,8 @@
 import Script from "next/script";
 import { useEffect, useState } from "react";
 
-const ANALYTICS_CONSENT_KEY = "moatools:analytics-consent";
-const ANALYTICS_CONSENT_EVENT = "moatools:analytics-consent-updated";
+const ANALYTICS_CONSENT_KEY = "nuvio:analytics-consent";
+const ANALYTICS_CONSENT_EVENT = "nuvio:analytics-consent-updated";
 
 export function Analytics() {
   const configuredAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;

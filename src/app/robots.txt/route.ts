@@ -41,7 +41,6 @@ function buildRobots() {
     group(["*"], [contentSignal, "Allow: /", "Disallow: /api/"]),
     group(aiSearchAgents, [contentSignal, "Allow: /", "Disallow: /api/"]),
     group(aiTrainingAgents, [contentSignal, "Disallow: /"]),
-    `Host: ${absoluteUrl()}`,
     `Sitemap: ${absoluteUrl("/sitemap.xml")}`,
   ];
   return `${sections.join("\n\n")}\n`;

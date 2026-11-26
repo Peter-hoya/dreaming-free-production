@@ -1,4 +1,4 @@
-# MoaTools
+# Nuvio
 
 한국어와 영어를 지원하는 생활형 계산기, 변환기, 생성기, 미니 게임 포털입니다. 모든 핵심 도구는 브라우저에서 즉시 실행되며, 검색 엔진이 언어별 콘텐츠를 독립적으로 이해하도록 구성되어 있습니다.
 
@@ -64,7 +64,7 @@ INDEXNOW_KEY=8자이상16진수키
 https://dreaming-free.com/ko/tools/four-major-insurance
 ```
 
-이 페이지는 `<title>4대보험 계산기 | 모아툴</title>`, 정확히 일치하는 H1, 고유 설명, self-canonical, 한·영 hreflang, WebApplication·Breadcrumb 구조화 데이터, 공식 출처와 관련 도구 링크를 제공합니다. 대응하는 영어 페이지는 `Korea Social Insurance Calculator`처럼 영어 검색 의도에 맞춘 별도 heading과 title을 사용합니다. 검색엔진에는 홈이 아닌 각 도구의 canonical URL을 제출합니다.
+이 페이지는 `<title>4대보험 계산기 | Nuvio</title>`, 정확히 일치하는 H1, 고유 설명, self-canonical, 한·영 hreflang, WebApplication·Breadcrumb 구조화 데이터, 공식 출처와 관련 도구 링크를 제공합니다. 대응하는 영어 페이지는 `Korea Social Insurance Calculator`처럼 영어 검색 의도에 맞춘 별도 heading과 title을 사용합니다. 검색엔진에는 홈이 아닌 각 도구의 canonical URL을 제출합니다.
 
 모든 도구의 검색 데이터는 다음 위치에 일관되게 반영됩니다.
 
@@ -186,3 +186,12 @@ AdSense 승인과 검색 순위는 콘텐츠 품질, 운영 이력, 정책 준�
 - **robots.txt AI 크롤러 정책**: `src/app/robots.txt/route.ts`로 전환했습니다. 일반 검색엔진(`*`)과 AI 검색·인용 크롤러(OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User)는 허용하고, AI 학습용 크롤러(GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Bytespider, meta-externalagent)는 차단합니다. 각 그룹에 `Content-Signal: search=yes, ai-input=yes, ai-train=no`를 넣었습니다. Google 검색과 AI Overviews는 Googlebot이 담당하므로 이 정책은 Google 검색 노출에 영향을 주지 않습니다. Content-Signal은 표준이 확정되지 않은 의사 표시입니다.
 - **`/llms.txt` 추가**: 도구·게임·가이드·정책 페이지 데이터에서 자동으로 만듭니다. 출시 전 noindex 상태에서는 404를 반환합니다. AI 에이전트가 사이트를 찾는 데 도움을 주는 파일일 뿐, 검색 순위 신호는 아닙니다.
 - **검증 스크립트 갱신**: `verify:seo-framework`, `verify:launch`가 robots.txt 전체 차단 여부를 `User-agent: *` 그룹에서만 검사하고, `/llms.txt` 형식(H1, Markdown 링크, 50자 이상)을 확인합니다.
+
+## 최근 업데이트 (2026-11) — 리다이렉트 체인 단축 및 검색 유입 구조 개선
+
+- **다중 홉 리다이렉트 체인 단축 및 루트 참조 제거**: `public/_redirects` 생성기에 `http://`·`www` 호스트 정규화 규칙을 명시해 `https://www.dreaming-free.com/` 등이 중간 `/`를 거치지 않고 `/ko`로 바로 이동하도록 단축했습니다. `manifest.ts`의 `start_url`을 `/ko`로 변경하고, `robots.txt`에서 비표준이며 리다이렉트 루트를 가리키던 `Host` 지시어를 제거했습니다.
+- **모든 도구 페이지 초기 서버 HTML(SSR) 렌더링**: 한국·글로벌 도구 위젯이 클라이언트 동적 로딩(`Loading tool`)으로 비어 보이던 구조를 제거하고, 서버 컴포넌트에서 직접 분기해 31개 도구 모두 초기 정적 HTML에 입력 폼과 기본 계산 결과가 포함되도록 개선했습니다.
+- **급여·세금 핵심 계산기 기준표 및 내부 링크 보강**: 연봉 실수령액 계산기, 2026 연말정산 계산기, 4대보험 계산기, 주휴수당 계산기, 퇴직금 계산기에 과세표준·요율·조견표를 서버 HTML로 추가하고 `/ko/salary`, `/ko/median-income`, 관련 가이드로 내부 링크를 연결했습니다.
+- **티스토리 중복 신호 제거 및 가이드→계산기 연결**: 생활 가이드(`/entry/*`)에서 아직 공개 상태인 구 티스토리 주소(`1step-by-step.tistory.com`)로 권한을 넘기던 `BlogPosting.isBasedOn`과 사이드바 외부 링크를 제거하고, 글 주제에 맞는 2026년 계산기·기준표 내부 링크로 교체했습니다.
+- **연봉 상세 페이지 검색어 매칭 및 Sitemap `lastmod` 반영**: `/ko/salary/[amount]` 제목·요약에 실검색 비중이 높은 무콤마 표현(`연봉 4000 실수령액`, `연봉 1억 실수령액`)과 `4,000만원` 표기를 함께 반영하고, 검증일(`reviewedAt`)이 있는 급여·중위소득·최신 계산기 페이지에 Sitemap `<lastmod>`를 추가했습니다.
+- **브랜드 리뉴얼(`Nuvio`) 및 영어권 전용 UI/UX·SEO 개편**: 사이트명을 `Nuvio`로 통합하고 기하학적 `N` 모노그램 로고·파비콘(`icon.svg`)·언어별 OG 이미지를 새로 제작했습니다. 영어 홈(`/en`)과 상단 메뉴·도구 디렉터리를 한국 급여 번역판이 아닌 영어권 실사용 도구(PDF 합치기, 이미지 압축, 대출·복리 계산기, 시급↔연봉·할인·팁 빠른 계산기, 단위·시간대 변환, JSON 포맷터 등) 중심으로 재구성하고, 주요 글로벌 도구 페이지에 서버 렌더링 참고표와 `lastmod`를 추가했습니다.

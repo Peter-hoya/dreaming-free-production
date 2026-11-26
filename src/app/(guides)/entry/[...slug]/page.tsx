@@ -21,6 +21,40 @@ type GuidePageProps = {
   params: Promise<{ slug: string[] }>;
 };
 
+type GuideToolLink = {
+  href: string;
+  label: string;
+  summary: string;
+};
+
+function getRecommendedToolsForGuide(slug: string, category: string): GuideToolLink[] {
+  if (slug.includes("연말정산") || slug.includes("근로장려금") || slug.includes("재산세") || category === "세금") {
+    return [
+      { href: "/ko/tools/year-end-tax-refund", label: "2026 연말정산 환급액 계산기", summary: "총급여·카드·월세·연금저축 공제로 예상 환급액 계산" },
+      { href: "/ko/median-income", label: "2026·2027 기준 중위소득표", summary: "가구원 수별 중위소득 50~200% 및 정부지원 기준 확인" },
+      { href: "/ko/salary", label: "2026 연봉 실수령액 표", summary: "연봉 2,400만~1억 원 세후 월급·4대보험 공제 비교" },
+    ];
+  }
+  if (slug.includes("임신") || slug.includes("임산부") || slug.includes("신생아") || slug.includes("노인") || slug.includes("지원")) {
+    return [
+      { href: "/ko/median-income", label: "2026·2027 기준 중위소득 계산기", summary: "우리 집 소득이 기준 중위소득 몇 %인지 바로 확인" },
+      { href: "/ko/tools/loan-calculator", label: "대출 원리금균등 이자 계산기", summary: "주택·전세자금 대출 금리별 월 상환액과 총이자 계산" },
+      { href: "/ko/tools/salary-converter", label: "2026 연봉 실수령액 계산기", summary: "부양가족·자녀 수 반영 세후 월급 계산" },
+    ];
+  }
+  if (slug.includes("난방비") || slug.includes("가전제품") || slug.includes("보일러")) {
+    return [
+      { href: "/ko/tools/appliance-energy-cost", label: "가전제품 전기요금 계산기", summary: "소비전력(W)과 사용시간으로 예상 전력량·전기요금 계산" },
+      { href: "/ko/median-income", label: "2026·2027 기준 중위소득표", summary: "에너지·복지 지원사업 가구원별 소득 기준표" },
+    ];
+  }
+  return [
+    { href: "/ko/tools/salary-converter", label: "2026 연봉 실수령액 계산기", summary: "4대보험·간이세액표 반영 세후 월급 즉시 계산" },
+    { href: "/ko/tools/year-end-tax-refund", label: "2026 연말정산 환급액 계산기", summary: "13월의 월급 예상 환급액·결정세액 미리보기" },
+    { href: "/ko/median-income", label: "2026·2027 기준 중위소득표", summary: "가구원 수별·비율별 정부지원 소득 기준 한눈에 보기" },
+  ];
+}
+
 function splitGuideContent(contentHtml: string) {
   const sectionStarts = [...contentHtml.matchAll(/<h2\b/gi)]
     .map((match) => match.index)
@@ -45,7 +79,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
 
   const canonicalPath = guidePath(article.slug);
   const canonical = absoluteUrl(canonicalPath);
-  const title = `${article.title} | 모아툴`;
+  const title = `${article.title} | Nuvio`;
   const description = metadataDescription(article.description);
   const image = article.heroImage
     ? {
@@ -58,7 +92,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
         url: absoluteUrl("/ko/opengraph-image"),
         width: 1200,
         height: 630,
-        alt: "모아툴 생활 가이드",
+        alt: "Nuvio 생활 가이드",
       };
 
   return {
@@ -74,7 +108,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
       type: "article",
       locale: "ko_KR",
       url: canonical,
-      siteName: "MoaTools",
+      siteName: "Nuvio",
       title,
       description,
       publishedTime: article.publishedAt,
@@ -108,6 +142,7 @@ export default async function GuideArticlePage({ params }: GuidePageProps) {
   const canonicalPath = guidePath(article.slug);
   const canonical = absoluteUrl(canonicalPath);
   const related = getRelatedGuides(article);
+  const recommendedTools = getRecommendedToolsForGuide(article.slug, article.category);
   const showGuideAd = isGuideAdEligible(article.slug);
   const showRgbTool = article.slug === "RGB-색상표-컬러-색상-팔레트-바로-확인";
   const [contentBeforeAd, contentAfterAd] = showGuideAd
@@ -131,16 +166,15 @@ export default async function GuideArticlePage({ params }: GuidePageProps) {
     publisher: {
       "@type": "Organization",
       "@id": absoluteUrl("/ko#organization"),
-      name: "MoaTools",
+      name: "Nuvio",
     },
     articleSection: article.category,
     inLanguage: "ko-KR",
     isPartOf: {
       "@type": "Blog",
       "@id": `${absoluteUrl("/entry")}#collection`,
-      name: "모아툴 생활 가이드",
+      name: "Nuvio 생활 가이드",
     },
-    isBasedOn: article.originalUrl,
   };
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -149,7 +183,7 @@ export default async function GuideArticlePage({ params }: GuidePageProps) {
       {
         "@type": "ListItem",
         position: 1,
-        name: "모아툴 홈",
+        name: "Nuvio 홈",
         item: absoluteUrl("/ko"),
       },
       {
@@ -242,14 +276,34 @@ export default async function GuideArticlePage({ params }: GuidePageProps) {
                 dangerouslySetInnerHTML={{ __html: contentAfterAd }}
               />
             ) : null}
+
+            <section className="guide-tool-bridge" aria-labelledby="guide-tool-bridge-title">
+              <h2 id="guide-tool-bridge-title">함께 확인하면 좋은 계산기·기준표</h2>
+              <ul>
+                {recommendedTools.map((tool) => (
+                  <li key={tool.href}>
+                    <Link href={tool.href}>
+                      <strong>{tool.label}</strong>
+                      <span>{tool.summary}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </article>
 
           <aside className="guide-article-sidebar" aria-label="글 정보와 목차">
             <ArticleToc headings={article.headings} />
             <div className="guide-source-card">
-              <strong>콘텐츠 이력</strong>
-              <p>{formatGuideDate(article.migratedAt)}에 기존 블로그 원문을 이전했습니다.</p>
-              <a href={article.originalUrl} target="_blank" rel="noopener noreferrer">기존 글 주소 확인</a>
+              <strong>관련 무료 계산기</strong>
+              <p>2026년 최신 요율과 세법 기준으로 내 조건에 맞게 바로 계산해 보세요.</p>
+              <ul className="guide-source-card__links">
+                {recommendedTools.map((tool) => (
+                  <li key={tool.href}>
+                    <Link href={tool.href}>{tool.label}</Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </aside>
         </div>

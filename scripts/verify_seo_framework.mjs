@@ -23,7 +23,7 @@ async function request(pathname) {
   return fetch(`${testOrigin}${encodedPath(pathname)}`, {
     redirect: "manual",
     signal: AbortSignal.timeout(20_000),
-    headers: { "user-agent": "MoaToolsSeoFrameworkVerifier/1.0" },
+    headers: { "user-agent": "NuvioSeoFrameworkVerifier/1.0" },
   });
 }
 

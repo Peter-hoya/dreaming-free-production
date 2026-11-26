@@ -11,7 +11,7 @@ import {
 } from "@/lib/guides";
 import { absoluteUrl } from "@/lib/seo";
 
-const pageTitle = "생활 가이드 | 모아툴";
+const pageTitle = "생활 가이드 | Nuvio";
 const pageDescription = "디지털, 자동차, 생활 금융, 가족과 건강 등 일상에서 자주 찾는 실용 정보를 한곳에서 확인하세요.";
 const featuredGuide = guideSummaries.find(
   (article) => article.slug === "갤럭시-휴대폰-화면-안보일때-데이터-백업-옮기는-방법",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ko_KR",
     url: absoluteUrl("/entry"),
-    siteName: "MoaTools",
+    siteName: "Nuvio",
     title: pageTitle,
     description: pageDescription,
     images: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         url: absoluteUrl("/ko/opengraph-image"),
         width: 1200,
         height: 630,
-        alt: "모아툴 생활 가이드",
+        alt: "Nuvio 생활 가이드",
       },
     ],
   },
@@ -55,13 +55,13 @@ export default function GuideIndexPage() {
     "@type": "CollectionPage",
     "@id": `${canonical}#collection`,
     url: canonical,
-    name: "모아툴 생활 가이드",
+    name: "Nuvio 생활 가이드",
     description: pageDescription,
     inLanguage: "ko-KR",
     isPartOf: {
       "@type": "WebSite",
       "@id": absoluteUrl("/ko#website"),
-      name: "MoaTools",
+      name: "Nuvio",
       url: absoluteUrl("/ko"),
     },
     about: guideCategories,
@@ -92,7 +92,7 @@ export default function GuideIndexPage() {
       {
         "@type": "ListItem",
         position: 1,
-        name: "모아툴 홈",
+        name: "Nuvio 홈",
         item: absoluteUrl("/ko"),
       },
       {

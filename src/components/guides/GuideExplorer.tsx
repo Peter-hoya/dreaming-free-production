@@ -143,7 +143,7 @@ export function GuideExplorer({ articles, locale = "ko" }: { articles: readonly 
                       priority={index === 0}
                     />
                   ) : (
-                    <span className="guide-card__media-fallback" aria-hidden="true">MoaTools</span>
+                    <span className="guide-card__media-fallback" aria-hidden="true">Nuvio</span>
                   )}
                 </div>
                 <div className="guide-card__copy">

@@ -52,7 +52,7 @@ async function get(pathname) {
   return fetch(`${testOrigin}${pathname}`, {
     redirect: "manual",
     signal: AbortSignal.timeout(15_000),
-    headers: { "user-agent": "MoaToolsToolSeoVerifier/1.0" },
+    headers: { "user-agent": "NuvioToolSeoVerifier/1.0" },
   });
 }
 

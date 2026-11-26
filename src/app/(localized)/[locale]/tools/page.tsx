@@ -24,16 +24,16 @@ const directoryCopy = {
     globalBody: "PDF, 시간대, JSON, UUID, 포모도로와 타자 테스트를 브라우저에서 빠르게 처리합니다.",
   },
   en: {
-    title: "All Free Online Calculators and Tools",
-    description: "Open 31 free calculators and browser tools for finance, PDFs, images, time zones, writing, development, health, and everyday planning.",
+    title: "All Free Online Calculators & Browser Tools",
+    description: "Use 31 fast, private browser tools for finance, PDFs, image compression, unit and time zone conversion, writing, and developer workflows — no uploads or sign-up.",
     eyebrow: "All tools",
     action: "Browse every tool",
-    coreTitle: "Everyday calculators and converters",
-    coreBody: "Handle age, percentages, dates, units, finance, images, writing, and other recurring everyday tasks.",
-    koreaTitle: "Calculators for life in Korea",
-    koreaBody: "Estimate Korean social insurance, salary, severance pay, weekly holiday pay, housing costs, and other locally specific values.",
-    globalTitle: "Global work and study tools",
-    globalBody: "Work with PDFs, time zones, JSON, UUIDs, focus sessions, typing practice, and travel planning directly in your browser.",
+    coreTitle: "Everyday Calculators & Finance",
+    coreBody: "Loan payments, compound interest, percentages, unit conversions, image compression, word counts, QR codes, and secure passwords.",
+    globalTitle: "PDF, Time Zone & Developer Tools",
+    globalBody: "Merge and split PDFs locally, convert world time zones with DST, validate JSON, generate UUIDs, calculate BMI, and test typing speed.",
+    koreaTitle: "Living & Working in Korea (Expat Calculators)",
+    koreaBody: "Reference calculators for Korean take-home pay, year-end tax settlement, social insurance, severance pay, pyeong, and Seoul brokerage fees.",
   },
 } as const;
 
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     path: "tools",
     keywords: locale === "ko"
       ? ["무료 온라인 계산기", "계산기 모음", "4대보험 계산기", "온라인 도구"]
-      : ["free online calculators", "online tools", "browser tools", "calculator directory"],
+      : ["free online calculators", "browser tools", "merge PDF online", "image compressor", "loan calculator"],
   });
 }
 
@@ -57,6 +57,7 @@ export default async function ToolDirectoryPage({ params }: { params: Promise<{ 
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
   const copy = directoryCopy[locale];
   const canonical = absoluteUrl(`/${locale}/tools`);
+  const orderedTools = locale === "en" ? [...coreTools, ...globalTools, ...koreanTools] : tools;
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -69,8 +70,8 @@ export default async function ToolDirectoryPage({ params }: { params: Promise<{ 
       isPartOf: { "@type": "WebSite", "@id": absoluteUrl("/ko#website") },
       mainEntity: {
         "@type": "ItemList",
-        numberOfItems: tools.length,
-        itemListElement: tools.map((tool, index) => ({
+        numberOfItems: orderedTools.length,
+        itemListElement: orderedTools.map((tool, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name: getToolSearchMetadata(tool.slug, locale).heading,
@@ -83,11 +84,23 @@ export default async function ToolDirectoryPage({ params }: { params: Promise<{ 
       "@type": "BreadcrumbList",
       "@id": `${canonical}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: locale === "ko" ? "모아툴 홈" : "MoaTools home", item: absoluteUrl(`/${locale}`) },
+        { "@type": "ListItem", position: 1, name: locale === "ko" ? "Nuvio 홈" : "Nuvio home", item: absoluteUrl(`/${locale}`) },
         { "@type": "ListItem", position: 2, name: copy.eyebrow, item: canonical },
       ],
     },
   ];
+
+  const sections = locale === "en"
+    ? [
+        { kicker: "ESSENTIALS", title: copy.coreTitle, body: copy.coreBody, items: coreTools, toned: false },
+        { kicker: "WORK & DEV", title: copy.globalTitle, body: copy.globalBody, items: globalTools, toned: true },
+        { kicker: "KOREA EXPAT", title: copy.koreaTitle, body: copy.koreaBody, items: koreanTools, toned: false },
+      ]
+    : [
+        { kicker: "KOREA", title: copy.koreaTitle, body: copy.koreaBody, items: koreanTools, toned: false },
+        { kicker: "DAILY", title: copy.coreTitle, body: copy.coreBody, items: coreTools, toned: true },
+        { kicker: "GLOBAL", title: copy.globalTitle, body: copy.globalBody, items: globalTools, toned: false },
+      ];
 
   return (
     <>
@@ -111,37 +124,18 @@ export default async function ToolDirectoryPage({ params }: { params: Promise<{ 
       <AdSlot label={locale === "ko" ? "광고" : "Advertisement"} />
 
       <div id="tool-directory">
-        <section className="section">
-          <div className="site-shell">
-            <header className="section-heading">
-              <h2>{copy.coreTitle}</h2>
-              <p>{copy.coreBody}</p>
-            </header>
-            <ToolCardGrid items={coreTools} locale={locale} />
-          </div>
-        </section>
-
-        <section className="section section-toned">
-          <div className="site-shell">
-            <header className="section-heading">
-              <p className="section-kicker">KOREA</p>
-              <h2>{copy.koreaTitle}</h2>
-              <p>{copy.koreaBody}</p>
-            </header>
-            <ToolCardGrid items={koreanTools} locale={locale} />
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="site-shell">
-            <header className="section-heading">
-              <p className="section-kicker">GLOBAL</p>
-              <h2>{copy.globalTitle}</h2>
-              <p>{copy.globalBody}</p>
-            </header>
-            <ToolCardGrid items={globalTools} locale={locale} />
-          </div>
-        </section>
+        {sections.map((section) => (
+          <section className={`section${section.toned ? " section-toned" : ""}`} key={section.kicker}>
+            <div className="site-shell">
+              <header className="section-heading">
+                <p className="section-kicker">{section.kicker}</p>
+                <h2>{section.title}</h2>
+                <p>{section.body}</p>
+              </header>
+              <ToolCardGrid items={section.items} locale={locale} />
+            </div>
+          </section>
+        ))}
       </div>
       <JsonLd data={structuredData} />
     </>

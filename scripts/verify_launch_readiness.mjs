@@ -27,7 +27,7 @@ async function request(pathname, init = {}) {
       ...init,
       redirect: "manual",
       signal: AbortSignal.timeout(15_000),
-      headers: { "user-agent": "MoaToolsLaunchVerifier/1.0", ...init.headers },
+      headers: { "user-agent": "NuvioLaunchVerifier/1.0", ...init.headers },
     });
   } catch (error) {
     failures.push(`${pathname}: request failed (${error instanceof Error ? error.message : String(error)})`);
@@ -266,7 +266,7 @@ if (hubResponse) {
   expect(hubResponse.status === 200, `/entry returns 200 (received ${hubResponse.status})`);
   expect(canonicalHref(hubHtml) === `${canonicalOrigin}/entry`, "/entry has the production canonical URL");
   expect(!metaContent(hubHtml, "robots").includes("noindex"), "/entry is not marked noindex");
-  expect(!hubHtml.includes("moatools.example"), "/entry contains no placeholder domain");
+  expect(!hubHtml.includes("nuvio.example"), "/entry contains no placeholder domain");
   expect(rssHref(hubHtml) === `${canonicalOrigin}/rss`, "/entry advertises the canonical RSS feed");
   expect(metaContent(hubHtml, "google-adsense-account") === expectedAdsenseClient, "/entry preserves the expected AdSense site-verification meta value");
 }
