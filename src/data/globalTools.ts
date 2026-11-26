@@ -1,6 +1,7 @@
 import type { ToolDefinition } from "@/data/toolTypes";
+import { englishProTools } from "@/data/englishProTools";
 
-export const globalTools: ToolDefinition[] = [
+const baseGlobalTools: ToolDefinition[] = [
   {
     slug: "pdf-toolkit",
     icon: "pdf",
@@ -742,3 +743,5 @@ export const globalTools: ToolDefinition[] = [
     },
   },
 ];
+
+export const globalTools: ToolDefinition[] = [...baseGlobalTools, ...englishProTools];

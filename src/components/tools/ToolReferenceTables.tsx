@@ -516,5 +516,111 @@ export function ToolReferenceTables({ slug, locale }: { slug: string; locale: Lo
     );
   }
 
+  if (slug === "mortgage-calculator") {
+    const prices = [300_000, 400_000, 500_000, 750_000];
+    const pi = (price: number, apr: number) => {
+      const loan = price * 0.8;
+      const r = apr / 100 / 12;
+      const n = 360;
+      return (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    };
+    const usd = (v: number) => `$${Math.round(v).toLocaleString("en-US")}`;
+    return (
+      <section>
+        <h2>{ko ? "30년 고정 모기지 원리금 참고표 (계약금 20% 기준)" : "30-Year Fixed Mortgage Reference (20% Down, P&I)"}</h2>
+        <div className="data-table-wrap" style={{ marginTop: "0.75rem" }}>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">{ko ? "주택 가격" : "Home Price"}</th>
+                <th scope="col" className="num">6.0% APR</th>
+                <th scope="col" className="num">6.5% APR</th>
+                <th scope="col" className="num">7.0% APR</th>
+              </tr>
+            </thead>
+            <tbody>
+              {prices.map((p) => (
+                <tr key={p}>
+                  <th scope="row">{usd(p)}</th>
+                  <td className="num">{usd(pi(p, 6.0))}/mo</td>
+                  <td className="num strong">{usd(pi(p, 6.5))}/mo</td>
+                  <td className="num">{usd(pi(p, 7.0))}/mo</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="salary-note" style={{ marginTop: "0.85rem" }}>
+          <Link href={`/${locale}/tools/loan-calculator`}>{ko ? "일반 대출 계산기" : "Loan Payment Calculator"}</Link>
+          {" · "}
+          <Link href={`/${locale}/tools/hourly-to-salary`}>{ko ? "시급 연봉 환산기" : "Hourly to Salary Calculator"}</Link>
+        </p>
+      </section>
+    );
+  }
+
+  if (slug === "hourly-to-salary") {
+    const wages = [15, 20, 25, 30, 35, 40, 50, 75];
+    const usd = (v: number) => `$${Math.round(v).toLocaleString("en-US")}`;
+    return (
+      <section>
+        <h2>{ko ? "달러 시급별 연봉·격주급 환산표 (주 40시간·52주)" : "Hourly Wage to Annual & Biweekly Pay Table (40 hrs/wk)"}</h2>
+        <div className="data-table-wrap" style={{ marginTop: "0.75rem" }}>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">{ko ? "시급" : "Hourly"}</th>
+                <th scope="col" className="num">{ko ? "격주급 (Biweekly)" : "Biweekly"}</th>
+                <th scope="col" className="num">{ko ? "월급" : "Monthly"}</th>
+                <th scope="col" className="num">{ko ? "연봉" : "Annual"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {wages.map((w) => {
+                const annual = w * 2080;
+                return (
+                  <tr key={w}>
+                    <th scope="row">${w}/hr</th>
+                    <td className="num">{usd(annual / 26)}</td>
+                    <td className="num">{usd(annual / 12)}</td>
+                    <td className="num strong">{usd(annual)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  }
+
+  if (slug === "gpa-calculator") {
+    return (
+      <section>
+        <h2>{ko ? "미국 대학 4.0 GPA 성적 환산표" : "Standard US 4.0 Letter Grade Scale"}</h2>
+        <div className="data-table-wrap" style={{ marginTop: "0.75rem" }}>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">{ko ? "등급" : "Letter Grade"}</th>
+                <th scope="col" className="num">{ko ? "백분율 참고" : "Typical %"}</th>
+                <th scope="col" className="num">GPA (4.0)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">A / A+</th><td className="num">93–100%</td><td className="num strong">4.0</td></tr>
+              <tr><th scope="row">A−</th><td className="num">90–92%</td><td className="num">3.7</td></tr>
+              <tr><th scope="row">B+</th><td className="num">87–89%</td><td className="num">3.3</td></tr>
+              <tr><th scope="row">B</th><td className="num">83–86%</td><td className="num">3.0</td></tr>
+              <tr><th scope="row">B−</th><td className="num">80–82%</td><td className="num">2.7</td></tr>
+              <tr><th scope="row">C+ / C / C−</th><td className="num">70–79%</td><td className="num">2.3 / 2.0 / 1.7</td></tr>
+              <tr><th scope="row">D+ / D / F</th><td className="num">&lt; 70%</td><td className="num">1.3 / 1.0 / 0.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  }
+
   return null;
 }

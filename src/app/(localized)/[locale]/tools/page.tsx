@@ -13,7 +13,7 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 const directoryCopy = {
   ko: {
     title: "무료 온라인 계산기와 도구 모음",
-    description: "4대보험 계산기, 연봉·퇴직금·대출 계산기부터 PDF, 이미지, 개발, 글쓰기 도구까지 31개 무료 도구를 바로 사용하세요.",
+    description: "4대보험 계산기, 연봉·퇴직금·대출 계산기부터 PDF, 이미지, 모기지, 개발, 글쓰기 도구까지 41개 무료 도구를 바로 사용하세요.",
     eyebrow: "모든 도구",
     action: "도구 목록 보기",
     coreTitle: "매일 쓰는 계산기와 변환기",
@@ -25,7 +25,7 @@ const directoryCopy = {
   },
   en: {
     title: "All Free Online Calculators & Browser Tools",
-    description: "Use 31 fast, private browser tools for finance, PDFs, image compression, unit and time zone conversion, writing, and developer workflows — no uploads or sign-up.",
+    description: "Use 41 fast, private browser tools for finance, mortgage, PDFs, image compression, unit and time zone conversion, writing, and developer workflows — no uploads or sign-up.",
     eyebrow: "All tools",
     action: "Browse every tool",
     coreTitle: "Everyday Calculators & Finance",

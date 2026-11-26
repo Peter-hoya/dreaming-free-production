@@ -65,27 +65,27 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   if (!ko) {
     const featuredSlugs = [
+      "mortgage-calculator",
       "pdf-toolkit",
+      "hourly-to-salary",
+      "calorie-calculator",
       "image-optimizer",
-      "loan-calculator",
-      "compound-interest",
-      "time-zone-converter",
-      "json-formatter",
+      "gpa-calculator",
     ];
     const featuredTools = featuredSlugs
       .map((slug) => tools.find((tool) => tool.slug === slug))
       .filter((tool) => tool !== undefined);
     const globalDirectoryTools = [...coreTools, ...globalTools];
     const quickShortcuts = [
+      { slug: "mortgage-calculator", label: "Mortgage Calculator", tag: "PITI & PMI" },
+      { slug: "tip-calculator", label: "Tip & Split Bill", tag: "15%–25%" },
+      { slug: "hourly-to-salary", label: "Hourly to Salary", tag: "Annual & Biweekly" },
+      { slug: "sales-tax-calculator", label: "Sales Tax", tag: "Add & Reverse" },
+      { slug: "calorie-calculator", label: "Calorie & TDEE", tag: "BMR & Deficit" },
+      { slug: "gpa-calculator", label: "GPA Calculator", tag: "4.0 Scale" },
       { slug: "pdf-toolkit", label: "Merge PDF", tag: "No upload" },
-      { slug: "image-optimizer", label: "Compress Image", tag: "JPG · PNG · WebP" },
-      { slug: "loan-calculator", label: "Loan Payment", tag: "Amortization" },
-      { slug: "compound-interest", label: "Compound Interest", tag: "Savings growth" },
-      { slug: "percentage-calculator", label: "Percentage & Tip", tag: "Discounts" },
-      { slug: "unit-converter", label: "Unit Converter", tag: "US ↔ Metric" },
-      { slug: "time-zone-converter", label: "Time Zones", tag: "Auto DST" },
-      { slug: "bmi-calculator", label: "BMI Calculator", tag: "ft/lb & cm/kg" },
-      { slug: "json-formatter", label: "JSON Formatter", tag: "Validate & minify" },
+      { slug: "case-converter", label: "Case Converter", tag: "Title & camelCase" },
+      { slug: "base64-converter", label: "Base64 Encode", tag: "UTF-8 & URL-safe" },
     ];
 
     return (

@@ -102,8 +102,8 @@ export function HomeQuickGlobal() {
             <small>Total interest: {usd(totalInterest)} over {n} months</small>
           </div>
           <div className="quick-salary__links">
-            <Link href="/en/tools/loan-calculator">Full amortization schedule</Link>
-            <Link href="/en/tools/compound-interest">Compound interest</Link>
+            <Link href="/en/tools/mortgage-calculator">Full mortgage (PITI &amp; PMI)</Link>
+            <Link href="/en/tools/loan-calculator">Amortization schedule</Link>
           </div>
         </>
       ) : null}
@@ -139,8 +139,8 @@ export function HomeQuickGlobal() {
             <small>With +{pct}% tip ({usd(pctAmount)}) split {people} ways</small>
           </div>
           <div className="quick-salary__links">
-            <Link href="/en/tools/percentage-calculator">Open full percentage calculator</Link>
-            <Link href="/en/tools/unit-converter">Unit converter</Link>
+            <Link href="/en/tools/tip-calculator">Full tip &amp; bill splitter</Link>
+            <Link href="/en/tools/sales-tax-calculator">Sales tax calculator</Link>
           </div>
         </>
       ) : null}
@@ -170,8 +170,8 @@ export function HomeQuickGlobal() {
             <small>{usd(monthlyPay)}/mo · {usd(biweeklyPay)} biweekly</small>
           </div>
           <div className="quick-salary__links">
-            <Link href="/en/tools/compound-interest">Savings growth calculator</Link>
-            <Link href="/en/tools/loan-calculator">Loan calculator</Link>
+            <Link href="/en/tools/hourly-to-salary">Full hourly ↔ salary converter</Link>
+            <Link href="/en/tools/compound-interest">Savings growth</Link>
           </div>
         </>
       ) : null}

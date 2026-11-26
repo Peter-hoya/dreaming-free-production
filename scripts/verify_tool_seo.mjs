@@ -62,7 +62,7 @@ const sitemap = await sitemapResponse.text();
 const toolLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((match) => match[1])
   .filter((location) => /^\/(ko|en)\/tools\/[^/]+$/.test(new URL(location).pathname));
-expect(toolLocations.length === 62, `expected 62 localized tool URLs in sitemap, received ${toolLocations.length}`);
+expect(toolLocations.length === 82, `expected 82 localized tool URLs in sitemap, received ${toolLocations.length}`);
 
 const titles = { ko: new Set(), en: new Set() };
 const headings = { ko: new Set(), en: new Set() };
@@ -109,10 +109,10 @@ for (const location of toolLocations) {
 }
 
 for (const locale of ["ko", "en"]) {
-  expect(pageCounts[locale] === 31, `expected 31 ${locale} tool pages, received ${pageCounts[locale]}`);
-  expect(titles[locale].size === 31, `expected 31 unique ${locale} titles, received ${titles[locale].size}`);
-  expect(headings[locale].size === 31, `expected 31 unique ${locale} H1 headings, received ${headings[locale].size}`);
-  expect(descriptions[locale].size === 31, `expected 31 unique ${locale} descriptions, received ${descriptions[locale].size}`);
+  expect(pageCounts[locale] === 41, `expected 41 ${locale} tool pages, received ${pageCounts[locale]}`);
+  expect(titles[locale].size === 41, `expected 41 unique ${locale} titles, received ${titles[locale].size}`);
+  expect(headings[locale].size === 41, `expected 41 unique ${locale} H1 headings, received ${headings[locale].size}`);
+  expect(descriptions[locale].size === 41, `expected 41 unique ${locale} descriptions, received ${descriptions[locale].size}`);
 }
 
 for (const locale of ["ko", "en"]) {

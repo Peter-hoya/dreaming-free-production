@@ -6,10 +6,12 @@ import { AdSlot } from "@/components/AdSlot";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolIcon } from "@/components/ToolIcon";
+import { EnglishProWidget } from "@/components/tools/EnglishProWidgets";
 import { GlobalToolWidget } from "@/components/tools/GlobalToolWidgets";
 import { KoreanToolWidget } from "@/components/tools/KoreanToolWidgets";
 import { ToolReferenceTables } from "@/components/tools/ToolReferenceTables";
 import { ToolWidget } from "@/components/tools/ToolWidgets";
+import { englishProTools } from "@/data/englishProTools";
 import { globalTools } from "@/data/globalTools";
 import { koreanTools } from "@/data/koreanTools";
 import { getTool, isLocale, siteCopy, tools, type Locale } from "@/data/site";
@@ -17,6 +19,7 @@ import { getToolSearchMetadata } from "@/data/toolSeo";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 const koreanToolSlugSet = new Set(koreanTools.map((item) => item.slug));
+const englishProSlugSet = new Set(englishProTools.map((item) => item.slug));
 const globalToolSlugSet = new Set(globalTools.map((item) => item.slug));
 
 export function generateStaticParams() {
@@ -128,6 +131,8 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
         </header>
         {koreanToolSlugSet.has(tool.slug) ? (
           <KoreanToolWidget slug={tool.slug} locale={locale} />
+        ) : englishProSlugSet.has(tool.slug) ? (
+          <EnglishProWidget slug={tool.slug} locale={locale} />
         ) : globalToolSlugSet.has(tool.slug) ? (
           <GlobalToolWidget slug={tool.slug} locale={locale} />
         ) : (

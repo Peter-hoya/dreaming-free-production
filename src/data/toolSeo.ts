@@ -444,6 +444,146 @@ export const toolSearchMetadata = {
       queries: ["typing speed test", "WPM test", "typing accuracy test", "online typing practice"],
     },
   },
+  "mortgage-calculator": {
+    ko: {
+      heading: "미국 모기지 계산기",
+      title: "미국 모기지 계산기 - 월 납입액·재산세·PMI 계산",
+      description: "주택 가격, 계약금, 고정 금리, 상환 기간, 재산세와 PMI를 입력해 월 모기지 납입액(PITI)과 총이자를 계산합니다.",
+      queries: ["미국 모기지 계산기", "모기지 계산기", "주택담보대출 월 납입액", "PITI 계산기"],
+    },
+    en: {
+      heading: "Mortgage Calculator",
+      title: "Mortgage Calculator - Monthly Payment, PMI & Taxes",
+      description: "Estimate your monthly mortgage payment including principal, interest, property tax, home insurance, HOA dues, and PMI.",
+      queries: ["mortgage calculator", "monthly mortgage payment calculator", "home loan calculator", "mortgage calculator with PMI"],
+    },
+  },
+  "tip-calculator": {
+    ko: {
+      heading: "팁 계산기",
+      title: "팁 계산기 - 미국 식당 팁·더치페이 인원별 정산",
+      description: "식사 금액과 15~25% 팁 비율, 인원수를 입력해 팁 금액, 총 결제액과 1인당 부담액을 빠르게 계산합니다.",
+      queries: ["팁 계산기", "미국 팁 계산기", "더치페이 계산기", "식당 팁 계산"],
+    },
+    en: {
+      heading: "Tip Calculator",
+      title: "Tip Calculator - Split Bill & Tip Percentage",
+      description: "Calculate restaurant tip amounts, total bills, and even per-person splits with quick 15%, 18%, 20%, and 25% presets.",
+      queries: ["tip calculator", "bill split calculator", "restaurant tip calculator", "split check calculator"],
+    },
+  },
+  "hourly-to-salary": {
+    ko: {
+      heading: "시급 연봉 환산기",
+      title: "시급 연봉 환산기 - 달러 시급·연봉·격주급 변환",
+      description: "달러 시급과 주 근무시간, 연간 근무주수를 입력해 세전 연봉·월급·격주급·주급을 계산하거나 연봉을 시급으로 양방향 환산합니다.",
+      queries: ["시급 연봉 환산기", "달러 시급 연봉 계산", "격주급 계산기", "연봉 시급 변환"],
+    },
+    en: {
+      heading: "Hourly to Salary Calculator",
+      title: "Hourly to Salary Calculator - Annual & Biweekly Pay",
+      description: "Convert hourly wages to annual, monthly, biweekly, and weekly gross pay, or convert an annual salary back to an hourly rate.",
+      queries: ["hourly to salary calculator", "salary to hourly calculator", "biweekly pay calculator", "annual wage converter"],
+    },
+  },
+  "sales-tax-calculator": {
+    ko: {
+      heading: "미국 판매세 계산기",
+      title: "미국 판매세 계산기 - 세후 결제액·세전가 역산",
+      description: "세전 가격에 미국 주·지역 판매세(Sales Tax)를 더해 총액을 구하거나 영수증 총액에서 세전가와 세금을 역산합니다.",
+      queries: ["미국 판매세 계산기", "Sales Tax 계산기", "미국 소비세 계산", "세전가 역산"],
+    },
+    en: {
+      heading: "Sales Tax Calculator",
+      title: "Sales Tax Calculator - Add or Reverse Sales Tax",
+      description: "Add state and local sales tax to a list price or reverse-calculate the pre-tax price and tax amount from a receipt total.",
+      queries: ["sales tax calculator", "reverse sales tax calculator", "tax calculator online", "price after sales tax"],
+    },
+  },
+  "calorie-calculator": {
+    ko: {
+      heading: "하루 칼로리 TDEE 계산기",
+      title: "하루 칼로리 TDEE 계산기 - 기초대사량·감량 목표",
+      description: "키, 몸무게, 나이, 활동량을 입력해 기초대사량(BMR)과 하루 유지·감량·증량 권장 칼로리(TDEE)를 계산합니다.",
+      queries: ["하루 칼로리 TDEE 계산기", "TDEE 계산기", "기초대사량 계산기", "다이어트 칼로리 계산"],
+    },
+    en: {
+      heading: "Calorie & TDEE Calculator",
+      title: "Calorie & TDEE Calculator - Daily Energy Needs",
+      description: "Estimate your BMR and daily TDEE calories for weight maintenance, fat loss, or lean gain using US or metric units.",
+      queries: ["calorie calculator", "TDEE calculator", "daily calorie calculator", "BMR calculator"],
+    },
+  },
+  "gpa-calculator": {
+    ko: {
+      heading: "미국 GPA 학점 계산기",
+      title: "미국 GPA 학점 계산기 - 4.0 스케일 학기·누적 평점",
+      description: "미국 4.0 스케일 과목별 성적과 학점을 입력해 학기 GPA와 기존 학점을 합산한 누적 GPA를 계산합니다.",
+      queries: ["미국 GPA 학점 계산기", "GPA 계산기", "4.0 학점 계산기", "누적 GPA 계산"],
+    },
+    en: {
+      heading: "GPA Calculator",
+      title: "GPA Calculator - College & Cumulative 4.0 Scale",
+      description: "Calculate semester and cumulative GPA on the standard 4.0 US scale by entering course letter grades and credit hours.",
+      queries: ["GPA calculator", "college GPA calculator", "cumulative GPA calculator", "high school GPA calculator"],
+    },
+  },
+  "case-converter": {
+    ko: {
+      heading: "영문 대소문자 변환기",
+      title: "영문 대소문자 변환기 - Title Case·camelCase 변환",
+      description: "영문 문장을 Title Case, Sentence case, 대문자, 소문자, camelCase, snake_case, kebab-case로 즉시 변환합니다.",
+      queries: ["영문 대소문자 변환기", "대문자 소문자 변환", "Title Case 변환기", "camelCase 변환"],
+    },
+    en: {
+      heading: "Case Converter",
+      title: "Case Converter - Title Case, Uppercase & camelCase",
+      description: "Convert text between Title Case, Sentence case, UPPERCASE, lowercase, camelCase, snake_case, and kebab-case in your browser.",
+      queries: ["case converter", "title case converter", "uppercase to lowercase converter", "text case converter"],
+    },
+  },
+  "base64-converter": {
+    ko: {
+      heading: "Base64 인코더 디코더",
+      title: "Base64 인코더 디코더 - UTF-8 텍스트 즉시 변환",
+      description: "한글과 영문 UTF-8 텍스트를 표준 또는 URL-safe Base64로 인코딩하거나 Base64 문자열을 브라우저에서 안전하게 디코딩합니다.",
+      queries: ["Base64 인코더 디코더", "Base64 인코딩", "Base64 디코딩", "Base64 변환기"],
+    },
+    en: {
+      heading: "Base64 Encoder & Decoder",
+      title: "Base64 Encoder & Decoder - UTF-8 Text Online",
+      description: "Encode UTF-8 text to standard or URL-safe Base64 and decode Base64 strings locally in your browser with zero uploads.",
+      queries: ["base64 encode", "base64 decode", "base64 converter online", "UTF-8 base64 decoder"],
+    },
+  },
+  "url-encoder": {
+    ko: {
+      heading: "URL 인코더 디코더",
+      title: "URL 인코더 디코더 - 한글 URL 변환·쿼리 분석",
+      description: "한글과 특수문자가 포함된 URL을 퍼센트 인코딩·디코딩하고 쿼리 파라미터 목록을 브라우저에서 바로 확인합니다.",
+      queries: ["URL 인코더 디코더", "URL 인코딩", "URL 디코딩", "한글 URL 디코딩"],
+    },
+    en: {
+      heading: "URL Encoder & Decoder",
+      title: "URL Encoder & Decoder - Percent-Encoding Online",
+      description: "Percent-encode or decode URLs and query parameters locally in your browser, with automatic query string parameter parsing.",
+      queries: ["URL encoder", "URL decoder", "percent encoding online", "URL decode online"],
+    },
+  },
+  "color-converter": {
+    ko: {
+      heading: "HEX RGB HSL 색상 변환기",
+      title: "HEX RGB HSL 색상 변환기 - CSS 코드·WCAG 명암비",
+      description: "HEX, RGB, HSL 색상 코드를 서로 변환하고 흰색·검정 텍스트 대비 WCAG AA·AAA 명암비를 실시간으로 확인합니다.",
+      queries: ["HEX RGB HSL 색상 변환기", "HEX RGB 변환", "CSS 색상 변환기", "WCAG 명암비 계산기"],
+    },
+    en: {
+      heading: "Color Converter",
+      title: "Color Converter - HEX to RGB, HSL & Contrast",
+      description: "Convert colors between HEX, RGB, and HSL with a live swatch and instant WCAG AA and AAA text contrast ratio checks.",
+      queries: ["color converter", "hex to rgb converter", "rgb to hex", "WCAG contrast checker"],
+    },
+  },
 } as const satisfies Record<string, ToolSearchMetadata>;
 
 export type ToolSearchSlug = keyof typeof toolSearchMetadata;
