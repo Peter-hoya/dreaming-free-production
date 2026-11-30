@@ -196,3 +196,4 @@ AdSense 승인과 검색 순위는 콘텐츠 품질, 운영 이력, 정책 준�
 - **연봉 상세 페이지 검색어 매칭 및 Sitemap `lastmod` 반영**: `/ko/salary/[amount]` 제목·요약에 실검색 비중이 높은 무콤마 표현(`연봉 4000 실수령액`, `연봉 1억 실수령액`)과 `4,000만원` 표기를 함께 반영하고, 검증일(`reviewedAt`)이 있는 급여·중위소득·최신 계산기 페이지에 Sitemap `<lastmod>`를 추가했습니다.
 - **브랜드 리뉴얼(`Nuvio`) 및 영어권 전용 UI/UX·SEO 개편**: 사이트명을 `Nuvio`로 통합하고 기하학적 `N` 모노그램 로고·파비콘(`icon.svg`)·언어별 OG 이미지를 새로 제작했습니다. 영어 홈(`/en`)과 상단 메뉴·도구 디렉터리를 영어권 실사용 도구 중심으로 재구성했습니다.
 - **영어권 실사용 글로벌 도구 10종 추가 (총 41개 도구 / 82개 언어별 도구 URL)**: 미국 모기지(PITI·PMI), 팁·더치페이, 시급↔연봉(USD), 미국 판매세(Sales Tax), 하루 칼로리·TDEE, 미국 4.0 GPA 학점, 영문 대소문자 변환(Title/camelCase), Base64 인코더·디코더, URL 인코더·디코더, HEX·RGB·HSL 색상·WCAG 명암비 변환기를 추가하고 모두 초기 정적 HTML(SSR)과 참고표·Sitemap `lastmod`에 반영했습니다.
+- **기준 중위소득 페이지 `Dataset` 구조화 데이터 오류 수정**: Google Search Console 데이터세트 검증 기준에 맞춰 `description`을 50자 이상으로 확장하고, `creator` 유형을 `GovernmentOrganization`에서 `Organization`으로 교정했으며, `license` URL과 `BreadcrumbList` 스키마를 추가했습니다.

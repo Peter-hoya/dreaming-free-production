@@ -94,6 +94,13 @@ for (const type of ["WebPage", "WebApplication", "BreadcrumbList"]) {
 expect(!hasSchema(toolHtml, "FAQPage"), "/ko/tools/four-major-insurance still exposes non-eligible FAQPage structured data");
 expect(toolHtml.includes("<details"), "tool pages must keep their visible FAQ after structured-data cleanup");
 
+const medianResponse = await request("/ko/median-income");
+const medianHtml = await medianResponse.text();
+expect(medianResponse.status === 200, `/ko/median-income expected 200, received ${medianResponse.status}`);
+expect(hasSchema(medianHtml, "Dataset"), "/ko/median-income is missing Dataset structured data");
+expect(!medianHtml.includes("GovernmentOrganization"), "/ko/median-income Dataset creator must use Organization or Person");
+expect(medianHtml.includes('"license":"https://'), "/ko/median-income Dataset is missing a license URL");
+
 const guides = JSON.parse(await readFile("src/data/guideIndex.json", "utf8"));
 const guidePath = `/entry/${guides[0].slug}`;
 const guideResponse = await request(guidePath);

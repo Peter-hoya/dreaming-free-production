@@ -237,17 +237,39 @@ export default async function MedianIncomePage({ params }: Props) {
           inLanguage: locale,
           dateModified: MEDIAN_INCOME_SOURCE.reviewedAt,
           isPartOf: { "@id": absoluteUrl("/ko#website") },
+          breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+          mainEntity: { "@id": `${pageUrl}#dataset` },
           citation: { "@type": "CreativeWork", name: MEDIAN_INCOME_SOURCE.label, url: MEDIAN_INCOME_SOURCE.url },
         },
         {
           "@context": "https://schema.org",
           "@type": "Dataset",
+          "@id": `${pageUrl}#dataset`,
           name: ko ? "가구원 수별 기준 중위소득 2021~2027" : "Korea median income standard by household size, 2021–2027",
-          description: ko ? "보건복지부가 고시한 가구원 수별 월 기준 중위소득" : "Monthly median income standard by household size published by the Ministry of Health and Welfare",
+          description: ko
+            ? "대한민국 보건복지부가 매년 고시하는 1인~7인 가구원 수별 월 기준 중위소득(2021~2027년) 데이터와 50%~200% 비율별 금액, 생계·의료·주거·교육급여 등 기초생활보장 선정기준 금액을 정리한 데이터세트입니다."
+            : "Monthly Korean median income standard from 2021 to 2027 for 1-to-7-person households published by the Ministry of Health and Welfare, including 50%–200% income thresholds and basic livelihood benefit cutoffs.",
           url: pageUrl,
-          creator: { "@type": "GovernmentOrganization", name: ko ? "보건복지부" : "Ministry of Health and Welfare" },
+          inLanguage: locale,
+          license: absoluteUrl(`/${locale}/terms`),
+          isBasedOn: MEDIAN_INCOME_SOURCE.url,
+          creator: {
+            "@type": "Organization",
+            name: ko ? "보건복지부" : "Ministry of Health and Welfare",
+            url: "https://www.mohw.go.kr",
+          },
           temporalCoverage: "2021/2027",
           isAccessibleForFree: true,
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "@id": `${pageUrl}#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: copy.backHome, item: absoluteUrl(`/${locale}`) },
+            { "@type": "ListItem", position: 2, name: ko ? "연봉 실수령액 표" : "Salary table", item: absoluteUrl(`/${locale}/salary`) },
+            { "@type": "ListItem", position: 3, name: ko ? "2026·2027 기준 중위소득" : "Median income standard", item: pageUrl },
+          ],
         },
       ]} />
     </>
